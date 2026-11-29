@@ -14,7 +14,7 @@ import {
 import {
   type LobsterAIRequestCapability,
   parseLobsterAIRequestCapabilities,
-} from '../../shared/providers/lobsterAIRequestOptions';
+} from '../../shared/providers/gardyworkRequestOptions';
 import { parseContextWindowOptions } from '../../shared/providers/modelContextWindow';
 import {
   applyModelRuntimeProfileMetadata,

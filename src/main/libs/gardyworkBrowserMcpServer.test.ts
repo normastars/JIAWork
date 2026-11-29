@@ -14,7 +14,7 @@ import {
 import {
   resolveLobsterBrowserMcpCommand,
   resolveLobsterBrowserMcpStdioLaunch,
-} from './lobsterBrowserMcpServer';
+} from './gardyworkBrowserMcpServer';
 
 const createdDirectories: string[] = [];
 
@@ -106,7 +106,7 @@ describe('resolveLobsterBrowserMcpCommand', () => {
           '--no-usage-statistics',
           '--experimentalStructuredContent',
           '--experimental-page-id-routing',
-          `--lobster-bridge-url=${bridgeUrl}`,
+          `--gardywork-bridge-url=${bridgeUrl}`,
         ],
         stderr: 'pipe',
       });
@@ -208,7 +208,7 @@ describe('resolveLobsterBrowserMcpCommand', () => {
         '--no-usage-statistics',
         '--experimentalStructuredContent',
         '--experimental-page-id-routing',
-        `--lobster-bridge-url=${bridgeUrl}`,
+        `--gardywork-bridge-url=${bridgeUrl}`,
       ],
       env: launch.env,
       stderr: 'pipe',

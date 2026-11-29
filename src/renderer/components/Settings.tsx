@@ -4512,7 +4512,7 @@ const Settings: React.FC<SettingsProps> = ({
   const renderAppearanceSettings = () => (
     <div className="space-y-8">
       <div>
-        <h4 className="text-sm font-medium mb-3" style={{ color: 'var(--lobster-text-primary)' }}>
+        <h4 className="text-sm font-medium mb-3" style={{ color: 'var(--gardywork-text-primary)' }}>
           {i18nService.t('appearance')}
         </h4>
 
@@ -4527,8 +4527,8 @@ const Settings: React.FC<SettingsProps> = ({
                 disabled={isAppearanceChanging}
                 className="flex flex-col items-center rounded-xl border-2 p-3 transition-colors cursor-pointer disabled:cursor-wait disabled:opacity-60"
                 style={{
-                  borderColor: isSelected ? 'var(--lobster-primary)' : 'var(--lobster-border)',
-                  backgroundColor: isSelected ? 'var(--lobster-primary-muted)' : undefined,
+                  borderColor: isSelected ? 'var(--gardywork-primary)' : 'var(--gardywork-border)',
+                  backgroundColor: isSelected ? 'var(--gardywork-primary-muted)' : undefined,
                 }}
               >
                 <svg viewBox="0 0 120 80" className="w-full h-auto rounded-md mb-2 overflow-hidden" xmlns="http://www.w3.org/2000/svg">
@@ -4612,7 +4612,7 @@ const Settings: React.FC<SettingsProps> = ({
                     </>
                   )}
                 </svg>
-                <span className="text-xs font-medium" style={{ color: isSelected ? 'var(--lobster-primary)' : 'var(--lobster-text-primary)' }}>
+                <span className="text-xs font-medium" style={{ color: isSelected ? 'var(--gardywork-primary)' : 'var(--gardywork-text-primary)' }}>
                   {i18nService.t(mode)}
                 </span>
               </button>
@@ -4620,7 +4620,7 @@ const Settings: React.FC<SettingsProps> = ({
           })}
         </div>
 
-        <h4 className="text-sm font-medium mb-3 mt-5" style={{ color: 'var(--lobster-text-primary)' }}>
+        <h4 className="text-sm font-medium mb-3 mt-5" style={{ color: 'var(--gardywork-text-primary)' }}>
           {i18nService.t('themeColor')}
         </h4>
         {(() => {
@@ -4636,8 +4636,8 @@ const Settings: React.FC<SettingsProps> = ({
                 disabled={isAppearanceChanging}
                 className="flex flex-col items-center rounded-xl border-2 p-2 transition-colors cursor-pointer disabled:cursor-wait disabled:opacity-60"
                 style={{
-                  borderColor: isSelected ? 'var(--lobster-primary)' : 'var(--lobster-border)',
-                  backgroundColor: isSelected ? 'var(--lobster-primary-muted)' : undefined,
+                  borderColor: isSelected ? 'var(--gardywork-primary)' : 'var(--gardywork-border)',
+                  backgroundColor: isSelected ? 'var(--gardywork-primary-muted)' : undefined,
                 }}
               >
                 <svg viewBox="0 0 80 48" className="w-full h-auto rounded-md mb-1.5 overflow-hidden" xmlns="http://www.w3.org/2000/svg">
@@ -4647,7 +4647,7 @@ const Settings: React.FC<SettingsProps> = ({
                   <circle cx="52" cy="24" r="8" fill={c3} opacity="0.8" />
                   <rect x="32" y="34" width="40" height="4" rx="2" fill={c1} opacity="0.6" />
                 </svg>
-                <span className={`${SETTINGS_META_TEXT} font-medium truncate w-full text-center`} style={{ color: isSelected ? 'var(--lobster-primary)' : 'var(--lobster-text-primary)' }}>
+                <span className={`${SETTINGS_META_TEXT} font-medium truncate w-full text-center`} style={{ color: isSelected ? 'var(--gardywork-primary)' : 'var(--gardywork-text-primary)' }}>
                   {i18nService.t('theme-name-' + t.meta.id) || t.meta.name}
                 </span>
               </button>

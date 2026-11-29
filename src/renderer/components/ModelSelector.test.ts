@@ -1,4 +1,4 @@
-import { LobsterAIRequestCapability } from '@shared/providers/lobsterAIRequestOptions';
+import { LobsterAIRequestCapability } from '@shared/providers/gardyworkRequestOptions';
 import { ModelThinkingLevel } from '@shared/providers/modelThinking';
 import { expect, test } from 'vitest';
 

@@ -98,13 +98,13 @@ test('agent rows expose a separate disclosure toggle that follows the expanded s
 
 test('tasks nested under an agent step down one text size from the agent row', () => {
   const agentHtml = renderAgent(makeAgent());
-  expect(agentHtml).toContain('text-[length:var(--lobster-text-sidebarCompact)]');
+  expect(agentHtml).toContain('text-[length:var(--gardywork-text-sidebarCompact)]');
 
   const nestedTaskHtml = renderTaskRow();
-  expect(nestedTaskHtml).toContain('text-[length:var(--lobster-text-sidebarTask)]');
-  expect(nestedTaskHtml).not.toContain('text-[length:var(--lobster-text-sidebarCompact)]');
+  expect(nestedTaskHtml).toContain('text-[length:var(--gardywork-text-sidebarTask)]');
+  expect(nestedTaskHtml).not.toContain('text-[length:var(--gardywork-text-sidebarCompact)]');
 
   // Activity rows stand alone with their agent as context, so they keep the agent-level size.
   const activityTaskHtml = renderTaskRow('Writer');
-  expect(activityTaskHtml).toContain('text-[length:var(--lobster-text-sidebarCompact)]');
+  expect(activityTaskHtml).toContain('text-[length:var(--gardywork-text-sidebarCompact)]');
 });

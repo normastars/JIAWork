@@ -45,7 +45,7 @@ export const QuickActionChip: React.FC<QuickActionChipProps> = ({
     type="button"
     aria-pressed={selected}
     {...buttonProps}
-    className={`group flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[length:var(--lobster-text-sidebarCompact)] font-normal leading-5 transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 active:translate-y-0 active:scale-[0.97] ${
+    className={`group flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[length:var(--gardywork-text-sidebarCompact)] font-normal leading-5 transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 active:translate-y-0 active:scale-[0.97] ${
       selected
         ? 'border-primary/45 bg-primary-muted text-primary-hover hover:border-primary/60 hover:bg-primary/15'
         : 'border-border-subtle bg-surface text-secondary hover:-translate-y-px hover:border-primary/30 hover:bg-surface-raised hover:text-foreground hover:shadow-subtle'

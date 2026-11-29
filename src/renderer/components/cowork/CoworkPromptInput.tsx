@@ -2326,12 +2326,12 @@ const CoworkPromptInput = React.forwardRef<CoworkPromptInputRef, CoworkPromptInp
     : 'relative flex items-end gap-2 p-3 rounded-xl border border-border bg-surface';
 
   const textareaClass = isCompact
-    ? `w-full resize-none bg-transparent px-4 pb-1.5 text-sm leading-[var(--lobster-leading-sm)] text-foreground placeholder:dark:text-foregroundSecondary/60 placeholder:text-secondary/80 focus:outline-none min-h-[${minHeight}px] max-h-[${maxHeight}px] pt-2`
+    ? `w-full resize-none bg-transparent px-4 pb-1.5 text-sm leading-[var(--gardywork-leading-sm)] text-foreground placeholder:dark:text-foregroundSecondary/60 placeholder:text-secondary/80 focus:outline-none min-h-[${minHeight}px] max-h-[${maxHeight}px] pt-2`
     : isLarge
     ? `w-full resize-none bg-transparent px-4 pb-2 text-foreground placeholder:dark:text-foregroundSecondary/60 placeholder:text-secondary/80 focus:outline-none min-h-[${minHeight}px] max-h-[${maxHeight}px] ${
       useHomeContextLayout
-        ? `${narrow ? 'pt-2' : 'pt-3'} text-sm leading-[var(--lobster-leading-prompt)]`
-        : 'pt-2.5 text-[length:var(--lobster-text-promptLarge)] leading-[var(--lobster-leading-promptLarge)]'
+        ? `${narrow ? 'pt-2' : 'pt-3'} text-sm leading-[var(--gardywork-leading-prompt)]`
+        : 'pt-2.5 text-[length:var(--gardywork-text-promptLarge)] leading-[var(--gardywork-leading-promptLarge)]'
     }`
     : 'flex-1 resize-none bg-transparent text-foreground placeholder:placeholder:text-secondary focus:outline-none text-sm leading-relaxed min-h-[24px] max-h-[200px]';
 
@@ -3892,7 +3892,7 @@ const CoworkPromptInput = React.forwardRef<CoworkPromptInputRef, CoworkPromptInp
         className={`${textareaClass} relative z-10`}
         style={{
           ...style,
-          caretColor: 'var(--lobster-text-primary)',
+          caretColor: 'var(--gardywork-text-primary)',
           }}
         />
       </div>

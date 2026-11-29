@@ -126,7 +126,7 @@ describe('collectOpenWithArgv', () => {
         'C:\\Program Files\\LobsterAI\\LobsterAI.exe',
         '--allow-file-access-from-files',
         '--auto-launched',
-        'lobsterai://auth/callback?code=abc',
+        'gardywork://auth/callback?code=abc',
         'C:\\Users\\me\\Downloads\\photo 1.png',
         'C:\\Users\\me\\gone.txt',
       ],
@@ -148,7 +148,7 @@ describe('collectOpenWithArgv', () => {
   test('skips the dev app path after Chromium moves the switches ahead of it', () => {
     // A dev login callback, as second-instance delivers it.
     const deepLink = collectOpenWithArgv(
-      [devElectron, '--allow-file-access-from-files', '--no-sandbox', 'c:\\Repo', 'lobsterai://auth/callback?code=abc'],
+      [devElectron, '--allow-file-access-from-files', '--no-sandbox', 'c:\\Repo', 'gardywork://auth/callback?code=abc'],
       { cwd: 'C:\\Users\\me', appPath: 'C:\\repo', isExistingPath },
     );
     const openWith = collectOpenWithArgv(
@@ -210,7 +210,7 @@ describe('findBundledPathArg', () => {
   test('leaves user launches alone', () => {
     const userLaunches = [
       [exe],
-      [exe, '--allow-file-access-from-files', 'lobsterai://auth/callback?code=abc'],
+      [exe, '--allow-file-access-from-files', 'gardywork://auth/callback?code=abc'],
       [exe, 'C:\\Users\\me\\project\\memory-search.js'],
       [exe, 'D:\\notes.md'],
       // The install directory and resources themselves, and look-alike siblings.

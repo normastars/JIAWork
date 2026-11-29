@@ -1,7 +1,7 @@
 import { AgentId } from '@shared/agent/constants';
 import type { AgentModelSelection } from '@shared/agent/modelSelection';
 import { parseModelPresetModelId } from '@shared/modelPresets/constants';
-import { supportsLobsterAIRequestOptionsV1 } from '@shared/providers/lobsterAIRequestOptions';
+import { supportsLobsterAIRequestOptionsV1 } from '@shared/providers/gardyworkRequestOptions';
 import { getModelThinkingLevels, type ModelThinkingLevel } from '@shared/providers/modelThinking';
 
 import type { RootState } from '../store';

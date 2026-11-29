@@ -1,5 +1,5 @@
 /**
- * Tailwind CSS v3 plugin — bridges --lobster-* CSS variables into Tailwind utility classes.
+ * Tailwind CSS v3 plugin — bridges --gardywork-* CSS variables into Tailwind utility classes.
  *
  * Usage in tailwind.config.js:
  *   plugins: [require('./src/renderer/theme/tailwind/plugin.cjs')]
@@ -24,77 +24,77 @@ module.exports = plugin(function () {
     extend: {
       colors: {
         // === Semantic theme colors (driven by CSS variables) ===
-        background:    withAlpha('--lobster-background'),
-        foreground:    withAlpha('--lobster-foreground'),
+        background:    withAlpha('--gardywork-background'),
+        foreground:    withAlpha('--gardywork-foreground'),
         primary: {
-          DEFAULT:     withAlpha('--lobster-primary'),
-          foreground:  withAlpha('--lobster-primary-foreground'),
-          hover:       withAlpha('--lobster-primary-hover'),
-          muted:       withAlpha('--lobster-primary-muted'),
-          dark:        withAlpha('--lobster-primary-hover'),  // backward compat alias
+          DEFAULT:     withAlpha('--gardywork-primary'),
+          foreground:  withAlpha('--gardywork-primary-foreground'),
+          hover:       withAlpha('--gardywork-primary-hover'),
+          muted:       withAlpha('--gardywork-primary-muted'),
+          dark:        withAlpha('--gardywork-primary-hover'),  // backward compat alias
         },
         accent: {
-          DEFAULT:     withAlpha('--lobster-accent'),
-          foreground:  withAlpha('--lobster-accent-foreground'),
+          DEFAULT:     withAlpha('--gardywork-accent'),
+          foreground:  withAlpha('--gardywork-accent-foreground'),
         },
         surface: {
-          DEFAULT:     withAlpha('--lobster-surface'),
-          foreground:  withAlpha('--lobster-surface-foreground'),
-          raised:      withAlpha('--lobster-surface-raised'),
-          overlay:     withAlpha('--lobster-surface-overlay'),
-          inset:       withAlpha('--lobster-surface-raised'),  // alias
+          DEFAULT:     withAlpha('--gardywork-surface'),
+          foreground:  withAlpha('--gardywork-surface-foreground'),
+          raised:      withAlpha('--gardywork-surface-raised'),
+          overlay:     withAlpha('--gardywork-surface-overlay'),
+          inset:       withAlpha('--gardywork-surface-raised'),  // alias
         },
         'chat-user': {
-          DEFAULT:     withAlpha('--lobster-chat-user'),
-          foreground:  withAlpha('--lobster-chat-user-foreground'),
+          DEFAULT:     withAlpha('--gardywork-chat-user'),
+          foreground:  withAlpha('--gardywork-chat-user-foreground'),
         },
         border: {
-          DEFAULT:     withAlpha('--lobster-border'),
-          subtle:      withAlpha('--lobster-border-subtle'),
-          input:       withAlpha('--lobster-input-border'),
+          DEFAULT:     withAlpha('--gardywork-border'),
+          subtle:      withAlpha('--gardywork-border-subtle'),
+          input:       withAlpha('--gardywork-input-border'),
         },
-        muted:         withAlpha('--lobster-text-muted'),
+        muted:         withAlpha('--gardywork-text-muted'),
         destructive: {
-          DEFAULT:     withAlpha('--lobster-destructive'),
-          foreground:  withAlpha('--lobster-destructive-foreground'),
+          DEFAULT:     withAlpha('--gardywork-destructive'),
+          foreground:  withAlpha('--gardywork-destructive-foreground'),
         },
-        success:       withAlpha('--lobster-success'),
-        warning:       withAlpha('--lobster-warning'),
+        success:       withAlpha('--gardywork-success'),
+        warning:       withAlpha('--gardywork-warning'),
 
-        // === Legacy claude.* aliases (map to --lobster-* for backward compat) ===
+        // === Legacy claude.* aliases (map to --gardywork-* for backward compat) ===
         claude: {
-          bg:                withAlpha('--lobster-background'),
-          surface:           withAlpha('--lobster-surface'),
-          surfaceHover:      withAlpha('--lobster-surface-raised'),
-          surfaceMuted:      withAlpha('--lobster-surface-raised'),
-          surfaceInset:      withAlpha('--lobster-surface-raised'),
-          border:            withAlpha('--lobster-border'),
-          borderLight:       withAlpha('--lobster-border-subtle'),
-          text:              withAlpha('--lobster-text-primary'),
-          textSecondary:     withAlpha('--lobster-text-secondary'),
+          bg:                withAlpha('--gardywork-background'),
+          surface:           withAlpha('--gardywork-surface'),
+          surfaceHover:      withAlpha('--gardywork-surface-raised'),
+          surfaceMuted:      withAlpha('--gardywork-surface-raised'),
+          surfaceInset:      withAlpha('--gardywork-surface-raised'),
+          border:            withAlpha('--gardywork-border'),
+          borderLight:       withAlpha('--gardywork-border-subtle'),
+          text:              withAlpha('--gardywork-text-primary'),
+          textSecondary:     withAlpha('--gardywork-text-secondary'),
           // dark.* aliases point to the same vars — theme handles light/dark
-          darkBg:            withAlpha('--lobster-background'),
-          darkSurface:       withAlpha('--lobster-surface'),
-          darkSurfaceHover:  withAlpha('--lobster-surface-raised'),
-          darkSurfaceMuted:  withAlpha('--lobster-surface-raised'),
-          darkSurfaceInset:  withAlpha('--lobster-surface-raised'),
-          darkBorder:        withAlpha('--lobster-border'),
-          darkBorderLight:   withAlpha('--lobster-border-subtle'),
-          darkText:          withAlpha('--lobster-text-primary'),
-          darkTextSecondary: withAlpha('--lobster-text-secondary'),
+          darkBg:            withAlpha('--gardywork-background'),
+          darkSurface:       withAlpha('--gardywork-surface'),
+          darkSurfaceHover:  withAlpha('--gardywork-surface-raised'),
+          darkSurfaceMuted:  withAlpha('--gardywork-surface-raised'),
+          darkSurfaceInset:  withAlpha('--gardywork-surface-raised'),
+          darkBorder:        withAlpha('--gardywork-border'),
+          darkBorderLight:   withAlpha('--gardywork-border-subtle'),
+          darkText:          withAlpha('--gardywork-text-primary'),
+          darkTextSecondary: withAlpha('--gardywork-text-secondary'),
           // Accent
-          accent:            withAlpha('--lobster-primary'),
-          accentHover:       withAlpha('--lobster-primary-hover'),
-          accentLight:       withAlpha('--lobster-primary'),
-          accentMuted:       withAlpha('--lobster-primary-muted'),
+          accent:            withAlpha('--gardywork-primary'),
+          accentHover:       withAlpha('--gardywork-primary-hover'),
+          accentLight:       withAlpha('--gardywork-primary'),
+          accentMuted:       withAlpha('--gardywork-primary-muted'),
         },
         secondary: {
-          DEFAULT: withAlpha('--lobster-text-secondary'),
-          dark:    withAlpha('--lobster-border'),
+          DEFAULT: withAlpha('--gardywork-text-secondary'),
+          dark:    withAlpha('--gardywork-border'),
         },
       },
       borderRadius: {
-        theme: 'var(--lobster-radius)',
+        theme: 'var(--gardywork-radius)',
       },
     },
   },

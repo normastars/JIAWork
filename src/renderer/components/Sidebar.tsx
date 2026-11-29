@@ -81,9 +81,9 @@ const SidebarNewFeatureBadge = {
   ExpertsVersion: '2026-10-12',
 } as const;
 const sidebarNavItemClassName =
-  'w-full inline-flex h-9 items-center gap-2.5 rounded-full px-2 text-left text-[length:var(--lobster-text-sidebarCompact)] font-normal text-foreground transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]';
+  'w-full inline-flex h-9 items-center gap-2.5 rounded-full px-2 text-left text-[length:var(--gardywork-text-sidebarCompact)] font-normal text-foreground transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]';
 const activeSidebarNavItemClassName =
-  `${sidebarNavItemClassName} bg-[color-mix(in_srgb,var(--lobster-surface-raised)_95%,black)] hover:bg-[color-mix(in_srgb,var(--lobster-surface-raised)_95%,black)] dark:bg-[color-mix(in_srgb,var(--lobster-surface-raised)_93%,white)] dark:hover:bg-[color-mix(in_srgb,var(--lobster-surface-raised)_93%,white)]`;
+  `${sidebarNavItemClassName} bg-[color-mix(in_srgb,var(--gardywork-surface-raised)_95%,black)] hover:bg-[color-mix(in_srgb,var(--gardywork-surface-raised)_95%,black)] dark:bg-[color-mix(in_srgb,var(--gardywork-surface-raised)_93%,white)] dark:hover:bg-[color-mix(in_srgb,var(--gardywork-surface-raised)_93%,white)]`;
 const sidebarNavIconClassName = 'h-[18px] w-[18px] shrink-0 text-foreground/80';
 const sidebarBottomIconButtonClassName =
   'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-foreground/80 transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]';
@@ -804,7 +804,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             </button>
           </div>
           <div className="flex items-center gap-2">
-            <label className="inline-flex h-7 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md px-1.5 text-[length:var(--lobster-text-sidebarCompact)] font-normal text-foreground transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]">
+            <label className="inline-flex h-7 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md px-1.5 text-[length:var(--gardywork-text-sidebarCompact)] font-normal text-foreground transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]">
               <input
                 type="checkbox"
                 checked={isBatchSelectAllChecked}

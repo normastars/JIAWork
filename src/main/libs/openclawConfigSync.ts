@@ -61,7 +61,7 @@ import {
   LOBSTERAI_REQUEST_OPTIONS_VERSION,
   type LobsterAIRequestCapability,
   supportsLobsterAIRequestOptionsV1,
-} from '../../shared/providers/lobsterAIRequestOptions';
+} from '../../shared/providers/gardyworkRequestOptions';
 import type { ModelThinkingConfig } from '../../shared/providers/modelThinking';
 import type { Agent, CoworkConfig } from '../coworkStore';
 import type { DiscordInstanceConfig, IMSettings, TelegramInstanceConfig } from '../im/types';
@@ -81,7 +81,7 @@ import {
   resolveRawApiConfig,
 } from './claudeSettings';
 import { getCopilotLoopbackAuthToken, getCopilotLoopbackBaseUrl } from './copilotLoopbackProxy';
-import type { LobsterBrowserMcpStdioLaunch } from './lobsterBrowserMcpServer';
+import type { LobsterBrowserMcpStdioLaunch } from './gardyworkBrowserMcpServer';
 import { buildPresetContextWindows } from './modelPresetContext';
 import {
   buildAgentEntry,
@@ -2252,7 +2252,7 @@ export class OpenClawConfigSync {
               driver: 'existing-session',
               attachOnly: true,
               mcpCommand,
-              mcpArgs: [`--lobster-bridge-url=${callbackUrl}`],
+              mcpArgs: [`--gardywork-bridge-url=${callbackUrl}`],
             },
           },
         };
@@ -4154,7 +4154,7 @@ export class OpenClawConfigSync {
    * invoke LobsterAI skills.
    */
   private syncAgentsMd(workspaceDir: string, coworkConfig: CoworkConfig, isMainAgent = false): string | undefined {
-    const MARKER = '<!-- LobsterAI managed: do not edit below this line -->';
+    const MARKER = '<!-- GardyWork managed: do not edit below this line -->';
 
     try {
       ensureDir(workspaceDir);

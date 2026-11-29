@@ -4,7 +4,7 @@
   inset-block: 0;
   width: 36%;
   border-radius: 9999px;
-  background: linear-gradient(90deg, transparent, var(--lobster-primary), transparent);
+  background: linear-gradient(90deg, transparent, var(--gardywork-primary), transparent);
   animation: image-edit-progress 1.8s ease-in-out infinite;
 }
 .image-edit-region-working { animation: image-edit-region-pulse 1.6s ease-in-out infinite; }

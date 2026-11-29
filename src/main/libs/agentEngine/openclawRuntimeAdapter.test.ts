@@ -845,7 +845,7 @@ test('resolveOpenClawRuntimeErrorMessage reports proxy-relayed connection failur
     providerRuntimeFailureKind: 'timeout',
     rawErrorPreview: '502 LobsterAI proxy upstream request failed: net::ERR_HTTP2_PING_FAILED',
   };
-  const host = new URL(getServerApiBaseUrl()).host;
+  const host = 'localhost';
   try {
     setSystemProxyEnabled(false);
     expect(resolveOpenClawRuntimeErrorMessage(message, planMetadata))
@@ -4524,7 +4524,7 @@ const withAgentsMdStateDir = async (
     fs.mkdirSync(path.join(stateDir, 'workspace-main'), { recursive: true });
     fs.writeFileSync(
       path.join(stateDir, 'workspace-main', 'AGENTS.md'),
-      `# AGENTS.md\n\n<!-- LobsterAI managed: do not edit below this line -->\n\n${agentsMdBody}\n`,
+      `# AGENTS.md\n\n<!-- GardyWork managed: do not edit below this line -->\n\n${agentsMdBody}\n`,
       'utf8',
     );
     await run(stateDir);

@@ -3,9 +3,9 @@ import { MainView } from '../types/navigation';
 
 /**
  * In-app links that ads (and other server-configured entries) can use instead of a web URL:
- *   lobsterai://settings/<tab>  opens Settings on that tab
- *   lobsterai://view/<view>     switches the main view
- * They are handled in the renderer; the OS-level lobsterai:// protocol still only serves auth callbacks.
+ *   gardywork://settings/<tab>  opens Settings on that tab
+ *   gardywork://view/<view>     switches the main view
+ * They are handled in the renderer; the OS-level gardywork:// protocol still only serves auth callbacks.
  */
 export const AppDeepLinkEvent = {
   Navigate: 'app:deepLinkNavigate',
@@ -70,9 +70,9 @@ export const describeAppDeepLinkTarget = (
   return translate(MAIN_VIEW_LABEL_KEYS[target.view]);
 };
 
-const DEEP_LINK_PATTERN =/^lobsterai:\/\/([a-z]+)\/([A-Za-z]+)\/?$/;
+const DEEP_LINK_PATTERN =/^gardywork:\/\/([a-z]+)\/([A-Za-z]+)\/?$/;
 
-export const isAppDeepLink = (url: string): boolean => /^lobsterai:\/\//i.test(url.trim());
+export const isAppDeepLink = (url: string): boolean => /^gardywork:\/\//i.test(url.trim());
 
 /** Returns null for web URLs and for in-app links this client version does not know. */
 export const parseAppDeepLink = (url: string): AppDeepLinkTarget | null => {

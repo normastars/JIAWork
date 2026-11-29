@@ -113,7 +113,7 @@ export class SlidesThumbnailList {
     this.refs = refs;
     this.currentId = currentId;
     this.slideWidth = size.width;
-    this.element.style.setProperty('--lobster-slides-thumb-ratio', `${size.width} / ${size.height}`);
+    this.element.style.setProperty('--gardywork-slides-thumb-ratio', `${size.width} / ${size.height}`);
     this.applyWidth();
     const editable = this.host.editable();
     this.element.replaceChildren(...refs.map(ref => {
@@ -186,8 +186,8 @@ export class SlidesThumbnailList {
 
   /** Frames take the width and the slides' proportions from the list; drawn slides, the scale. */
   private applyWidth(): void {
-    this.element.style.setProperty('--lobster-slides-thumb-width', `${this.width}px`);
-    if (this.slideWidth > 0) this.element.style.setProperty('--lobster-slides-thumb-scale', String(this.width / this.slideWidth));
+    this.element.style.setProperty('--gardywork-slides-thumb-width', `${this.width}px`);
+    if (this.slideWidth > 0) this.element.style.setProperty('--gardywork-slides-thumb-scale', String(this.width / this.slideWidth));
   }
 
   private draw(frame: HTMLElement): void {

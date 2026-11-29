@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { ProviderName } from '@shared/providers/constants';
-import type { LobsterAIRequestCapability } from '@shared/providers/lobsterAIRequestOptions';
+import type { LobsterAIRequestCapability } from '@shared/providers/gardyworkRequestOptions';
 import type { ModelRuntimeProfile } from '@shared/providers/modelRuntimeProfiles';
 import type { ModelThinkingConfig, ModelThinkingLevel } from '@shared/providers/modelThinking';
 

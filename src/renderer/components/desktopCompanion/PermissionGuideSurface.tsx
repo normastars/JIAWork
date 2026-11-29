@@ -8,7 +8,7 @@ import { useEffect, useId, useState } from 'react';
 import { CompanionPermission } from '../../../shared/desktopCompanion/constants';
 import { type CompanionPermissionGuideInfo, CompanionPermissionGuideStage } from '../../../shared/desktopCompanion/permissionGuide';
 import { i18nService } from '../../services/i18n';
-import LobsterMark from './mascot/LobsterMark';
+import GardyMark from './mascot/GardyMark';
 
 const t = (key: string) => i18nService.t(key);
 
@@ -109,7 +109,7 @@ function PermissionGuide({ info, onClose }: { info: CompanionPermissionGuideInfo
       >
         {info.appIcon
           ? <img className="permission-guide-app-icon" src={info.appIcon} alt="" draggable={false} />
-          : <LobsterMark size={36} />}
+          : <GardyMark size={36} />}
         <span className="permission-guide-app-name">{info.appName}</span>
         <span className="permission-guide-app-hint">{t('desktopCompanionPermissionGuideDrag')}</span>
       </div>

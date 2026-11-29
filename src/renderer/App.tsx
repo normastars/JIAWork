@@ -785,7 +785,7 @@ const App: React.FC = () => {
     };
   }, [handleShowExperts]);
 
-  // In-app links from ads and other server-configured entries (lobsterai://settings/…, lobsterai://view/…).
+  // In-app links from ads and other server-configured entries (gardywork://settings/…, gardywork://view/…).
   useEffect(() => {
     const handleDeepLink = (event: Event) => {
       const target = (event as CustomEvent<AppDeepLinkTarget>).detail;

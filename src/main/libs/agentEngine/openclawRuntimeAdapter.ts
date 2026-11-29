@@ -1844,14 +1844,14 @@ function isLobsterAILoginExpiredMetadata(
     || metadata.providerRuntimeFailureKind?.trim() === 'auth_invalid_token';
 }
 
-const DEFAULT_LOBSTERAI_SERVER_HOST = 'lobsterai-server.youdao.com';
+const DEFAULT_GARDYWORK_SERVER_HOST = 'localhost';
 
-/** Host users must route directly in their proxy app to reach the LobsterAI plan service. */
-function resolveLobsterAIServerHost(): string {
+/** Host users must route directly in their proxy app to reach the plan service. */
+function resolveGardyworkServerHost(): string {
   try {
-    return new URL(getServerApiBaseUrl()).host || DEFAULT_LOBSTERAI_SERVER_HOST;
+    return new URL(getServerApiBaseUrl()).host || DEFAULT_GARDYWORK_SERVER_HOST;
   } catch {
-    return DEFAULT_LOBSTERAI_SERVER_HOST;
+    return DEFAULT_GARDYWORK_SERVER_HOST;
   }
 }
 
@@ -1952,7 +1952,7 @@ export function resolveOpenClawRuntimeError(
       && isSystemProxyEnabled()
     ) {
       return buildResolvedRuntimeError(t(CoworkErrorI18nKey.NetworkErrorViaSystemProxy, {
-        host: resolveLobsterAIServerHost(),
+        host: resolveGardyworkServerHost(),
       }));
     }
     return buildResolvedRuntimeError(t(classifiedKey));

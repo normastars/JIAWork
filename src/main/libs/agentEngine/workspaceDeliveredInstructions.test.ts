@@ -12,7 +12,7 @@ import {
   resolveOpenClawAgentWorkspaceDir,
 } from './workspaceDeliveredInstructions';
 
-const MARKER = '<!-- LobsterAI managed: do not edit below this line -->';
+const MARKER = '<!-- GardyWork managed: do not edit below this line -->';
 const DEFAULT_SYSTEM_PROMPT = '# Style\n- Keep replies concise.\n\n# File Paths\n- Link files with file:// URLs.';
 const SCHEDULED_TASK_PROMPT = buildScheduledTaskEnginePrompt();
 const SKILL_PROMPT = '## Selected skills\n- Use the docx skill for this request.';

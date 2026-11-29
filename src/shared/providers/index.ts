@@ -22,7 +22,7 @@ export {
   LobsterAIRequestCapability,
   parseLobsterAIRequestCapabilities,
   supportsLobsterAIRequestOptionsV1,
-} from './lobsterAIRequestOptions';
+} from './gardyworkRequestOptions';
 export { buildModelCapabilityOverrides } from './modelCapabilityOverrides';
 export type {
   ModelRuntimeProfileDefinition,

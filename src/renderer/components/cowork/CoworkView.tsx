@@ -961,13 +961,13 @@ const CoworkView: React.FC<CoworkViewProps> = ({
                   className="mx-auto h-12 w-12 animate-fade-in-up"
                 />
                 <h2
-                  className="mt-4 text-2xl font-semibold leading-[var(--lobster-leading-2xl)] tracking-normal text-foreground animate-fade-in-up"
+                  className="mt-4 text-2xl font-semibold leading-[var(--gardywork-leading-2xl)] tracking-normal text-foreground animate-fade-in-up"
                   style={{ animationDelay: '70ms', animationFillMode: 'both' }}
                 >
                   {localizedEnterpriseWorkbench?.title || i18nService.t(resolveHomeGreetingKey())}
                 </h2>
                 <p
-                  className="mt-1.5 text-sm font-normal leading-[var(--lobster-leading-sm)] text-secondary animate-fade-in-up"
+                  className="mt-1.5 text-sm font-normal leading-[var(--gardywork-leading-sm)] text-secondary animate-fade-in-up"
                   style={{ animationDelay: '120ms', animationFillMode: 'both' }}
                 >
                   {localizedEnterpriseWorkbench?.tagline || i18nService.t('coworkHomeTagline')}

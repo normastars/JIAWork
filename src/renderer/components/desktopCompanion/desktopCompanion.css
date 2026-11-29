@@ -207,20 +207,20 @@ svg { flex-shrink: 0; }
  */
 .ctx-surface, .ctx-surface:focus-visible { position: relative; width: 100%; height: 100%; outline: none; user-select: none; cursor: default; }
 .ctx-card {
-  position: absolute; padding: 4px 0; background: var(--lobster-surface); border: 1px solid var(--lobster-border); border-radius: 12px;
+  position: absolute; padding: 4px 0; background: var(--gardywork-surface); border: 1px solid var(--gardywork-border); border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.05); animation: ctx-in 0.12s ease-out;
 }
 .ctx-item {
   display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 12px;
-  color: var(--lobster-foreground); font-size: 13px; line-height: 18px; text-align: left; white-space: nowrap; cursor: default;
+  color: var(--gardywork-foreground); font-size: 13px; line-height: 18px; text-align: left; white-space: nowrap; cursor: default;
   transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.ctx-item[data-active="true"] { background: var(--lobster-surface-raised); }
+.ctx-item[data-active="true"] { background: var(--gardywork-surface-raised); }
 .ctx-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.ctx-check { width: 14px; height: 14px; display: grid; place-items: center; color: var(--lobster-primary); }
+.ctx-check { width: 14px; height: 14px; display: grid; place-items: center; color: var(--gardywork-primary); }
 .ctx-check svg { width: 14px; height: 14px; stroke-width: 2.2; }
-.ctx-chevron { width: 14px; height: 14px; color: var(--lobster-text-secondary); }
-.ctx-divider { height: 1px; margin: 4px 12px; background: var(--lobster-border); }
+.ctx-chevron { width: 14px; height: 14px; color: var(--gardywork-text-secondary); }
+.ctx-divider { height: 1px; margin: 4px 12px; background: var(--gardywork-border); }
 @keyframes ctx-in { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {

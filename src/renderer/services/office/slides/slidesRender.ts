@@ -128,11 +128,11 @@ function renderParagraph(paragraph: ParagraphView, index: number, text: TextView
   if (paragraph.bullet) {
     element.dataset.bullet = paragraph.bullet.text;
     // A hanging indent holds the bullet; without one a small gap follows it.
-    element.style.setProperty('--lobster-bullet-width', px(Math.max(0, -paragraph.indent)));
-    element.style.setProperty('--lobster-bullet-gap', paragraph.indent < 0 ? '0px' : '0.4em');
-    element.style.setProperty('--lobster-bullet-size', `${paragraph.bullet.sizeFactor}em`);
-    if (paragraph.bullet.color) element.style.setProperty('--lobster-bullet-color', paragraph.bullet.color);
-    if (paragraph.bullet.fontFamily) element.style.setProperty('--lobster-bullet-font', paragraph.bullet.fontFamily);
+    element.style.setProperty('--gardywork-bullet-width', px(Math.max(0, -paragraph.indent)));
+    element.style.setProperty('--gardywork-bullet-gap', paragraph.indent < 0 ? '0px' : '0.4em');
+    element.style.setProperty('--gardywork-bullet-size', `${paragraph.bullet.sizeFactor}em`);
+    if (paragraph.bullet.color) element.style.setProperty('--gardywork-bullet-color', paragraph.bullet.color);
+    if (paragraph.bullet.fontFamily) element.style.setProperty('--gardywork-bullet-font', paragraph.bullet.fontFamily);
   }
   let visible = false;
   for (const run of paragraph.runs) {

@@ -81,7 +81,7 @@ const WindowsAppTitleBar: React.FC<WindowsAppTitleBarProps> = ({
       data-skin-app-titlebar="true"
       className="draggable flex h-9 shrink-0 items-center justify-between bg-background pl-3"
       style={sidebarColumnVisible
-        ? { backgroundImage: `linear-gradient(to right, var(--lobster-surface-raised) ${sidebarWidth}px, transparent ${sidebarWidth}px)` }
+        ? { backgroundImage: `linear-gradient(to right, var(--gardywork-surface-raised) ${sidebarWidth}px, transparent ${sidebarWidth}px)` }
         : undefined}
     >
       <div

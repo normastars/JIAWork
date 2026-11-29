@@ -19,17 +19,17 @@
 }
 
 .dark .katex {
-  color: var(--lobster-text-primary);
+  color: var(--gardywork-text-primary);
 }
 
 /* Improve code block styles */
 pre {
-  background-color: var(--lobster-surface-raised);
+  background-color: var(--gardywork-surface-raised);
   border-radius: 0.75rem !important;
   padding: 1em !important;
   margin: 1em 0 !important;
   overflow-x: auto !important;
-  font-size: var(--lobster-code-font-size);
+  font-size: var(--gardywork-code-font-size);
   font-weight: 400;
 }
 
@@ -47,7 +47,7 @@ pre {
 
 code {
   font-family: 'SF Mono', 'Fira Code', Menlo, Monaco, 'Courier New', monospace;
-  font-size: var(--lobster-code-font-size);
+  font-size: var(--gardywork-code-font-size);
   font-weight: 400;
 }
 
@@ -59,20 +59,20 @@ table {
 }
 
 th, td {
-  border-color: var(--lobster-border);
+  border-color: var(--gardywork-border);
   padding: 0.5em;
 }
 
 th {
-  background-color: var(--lobster-surface-raised);
+  background-color: var(--gardywork-surface-raised);
   opacity: 0.8;
   font-weight: bold;
 }
 
 /* Style for blockquotes */
 blockquote {
-  border-left-color: var(--lobster-primary);
-  color: var(--lobster-text-secondary);
+  border-left-color: var(--gardywork-primary);
+  color: var(--gardywork-text-secondary);
   border-left-width: 3px;
   padding-left: 1em;
   font-style: italic;
@@ -96,7 +96,7 @@ blockquote {
 }
 
 .dark .artifact-preview-card-group {
-  background-color: color-mix(in srgb, var(--lobster-surface) 55%, var(--lobster-background));
+  background-color: color-mix(in srgb, var(--gardywork-surface) 55%, var(--gardywork-background));
 }
 
 .artifact-preview-card-row {
@@ -115,45 +115,45 @@ blockquote {
   /* Pre-JS fallbacks; must match what applyTypographyPreferences() emits for
      the default preferences (UiFontSizeDefault 15 over the 14px baseline),
      otherwise text visibly resizes right after startup. */
-  --lobster-ui-font-size: 15px;
-  --lobster-code-font-size: 14px;
+  --gardywork-ui-font-size: 15px;
+  --gardywork-code-font-size: 14px;
   /* Keep body text at Regular 400. On macOS, PingFang SC is a variable font
      whose weight axis tops out at 600 and markdown <strong> renders at 600, so
      any heavier body weight (e.g. the 445 VS Code uses) collapses the contrast
      between normal and bold CJK text. Static fonts such as Microsoft YaHei
      resolve to 400 either way. */
-  --lobster-ui-font-weight-normal: 400;
-  --lobster-ui-font-weight-medium: 500;
-  --lobster-text-xs: 13px;
-  --lobster-text-sm: 15px;
-  --lobster-text-base: 17px;
-  --lobster-text-lg: 19px;
-  --lobster-text-xl: 21px;
-  --lobster-text-2xl: 26px;
-  --lobster-text-3xl: 32px;
-  --lobster-text-4xl: 39px;
-  --lobster-text-markdown: 15px;
-  --lobster-text-markdownH2: 19px;
-  --lobster-text-markdownH3: 17px;
-  --lobster-text-markdownH4: 16px;
-  --lobster-text-promptLarge: 16px;
-  --lobster-text-sidebarCompact: 14px;
-  --lobster-text-sidebarTask: 13px;
-  --lobster-leading-xs: 17px;
-  --lobster-leading-sm: 21px;
-  --lobster-leading-base: 26px;
-  --lobster-leading-lg: 30px;
-  --lobster-leading-xl: 30px;
-  --lobster-leading-2xl: 34px;
-  --lobster-leading-3xl: 39px;
-  --lobster-leading-4xl: 43px;
-  --lobster-leading-markdown: 24px;
-  --lobster-leading-markdownCompact: 23px;
-  --lobster-leading-prompt: 24px;
-  --lobster-leading-promptLarge: 25px;
+  --gardywork-ui-font-weight-normal: 400;
+  --gardywork-ui-font-weight-medium: 500;
+  --gardywork-text-xs: 13px;
+  --gardywork-text-sm: 15px;
+  --gardywork-text-base: 17px;
+  --gardywork-text-lg: 19px;
+  --gardywork-text-xl: 21px;
+  --gardywork-text-2xl: 26px;
+  --gardywork-text-3xl: 32px;
+  --gardywork-text-4xl: 39px;
+  --gardywork-text-markdown: 15px;
+  --gardywork-text-markdownH2: 19px;
+  --gardywork-text-markdownH3: 17px;
+  --gardywork-text-markdownH4: 16px;
+  --gardywork-text-promptLarge: 16px;
+  --gardywork-text-sidebarCompact: 14px;
+  --gardywork-text-sidebarTask: 13px;
+  --gardywork-leading-xs: 17px;
+  --gardywork-leading-sm: 21px;
+  --gardywork-leading-base: 26px;
+  --gardywork-leading-lg: 30px;
+  --gardywork-leading-xl: 30px;
+  --gardywork-leading-2xl: 34px;
+  --gardywork-leading-3xl: 39px;
+  --gardywork-leading-4xl: 43px;
+  --gardywork-leading-markdown: 24px;
+  --gardywork-leading-markdownCompact: 23px;
+  --gardywork-leading-prompt: 24px;
+  --gardywork-leading-promptLarge: 25px;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.6;
-  font-weight: var(--lobster-ui-font-weight-normal);
+  font-weight: var(--gardywork-ui-font-weight-normal);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -168,8 +168,8 @@ samp {
 }
 
 .text-code {
-  font-size: var(--lobster-code-font-size);
-  line-height: calc(var(--lobster-code-font-size) + 8px);
+  font-size: var(--gardywork-code-font-size);
+  line-height: calc(var(--gardywork-code-font-size) + 8px);
   font-weight: 400;
 }
 
@@ -177,33 +177,33 @@ samp {
    title (text-xs), even when the user raises the code font size, so the
    header > row > detail hierarchy always holds. */
 .activity-row-detail {
-  --lobster-activity-detail-font-size: min(
-    var(--lobster-code-font-size),
-    calc(var(--lobster-text-xs) - 1px)
+  --gardywork-activity-detail-font-size: min(
+    var(--gardywork-code-font-size),
+    calc(var(--gardywork-text-xs) - 1px)
   );
-  font-size: var(--lobster-activity-detail-font-size);
+  font-size: var(--gardywork-activity-detail-font-size);
 }
 
 .activity-row-detail .text-code {
-  font-size: var(--lobster-activity-detail-font-size);
-  line-height: calc(var(--lobster-activity-detail-font-size) + 8px);
+  font-size: var(--gardywork-activity-detail-font-size);
+  line-height: calc(var(--gardywork-activity-detail-font-size) + 8px);
 }
 
 .text-markdown-body {
-  font-size: var(--lobster-text-markdown);
-  line-height: var(--lobster-leading-markdown);
+  font-size: var(--gardywork-text-markdown);
+  line-height: var(--gardywork-leading-markdown);
 }
 
 .text-markdown-body-compact {
-  font-size: var(--lobster-text-markdown);
-  line-height: var(--lobster-leading-markdownCompact);
+  font-size: var(--gardywork-text-markdown);
+  line-height: var(--gardywork-leading-markdownCompact);
 }
 
 /* Theme colors are driven by CSS variables from themes.css.
  * color-scheme is set by the [data-theme] selectors. */
 body, #root, .App, main {
-  background-color: var(--lobster-background);
-  color: var(--lobster-foreground);
+  background-color: var(--gardywork-background);
+  color: var(--gardywork-foreground);
 }
 
 body {
@@ -227,16 +227,16 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: var(--lobster-scroll-thumb);
+  background-color: var(--gardywork-scroll-thumb);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--lobster-scroll-thumb-hover);
+  background-color: var(--gardywork-scroll-thumb-hover);
 }
 
 .model-selector-scroll {
-  scrollbar-color: var(--lobster-scroll-thumb) transparent;
+  scrollbar-color: var(--gardywork-scroll-thumb) transparent;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
 }
@@ -252,13 +252,13 @@ body {
 
 .model-selector-scroll::-webkit-scrollbar-thumb {
   background-clip: content-box;
-  background-color: var(--lobster-scroll-thumb);
+  background-color: var(--gardywork-scroll-thumb);
   border: 3px solid transparent;
   border-radius: 999px;
 }
 
 .model-selector-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: var(--lobster-scroll-thumb-hover);
+  background-color: var(--gardywork-scroll-thumb-hover);
 }
 
 .scrollbar-hidden {
@@ -551,8 +551,8 @@ body {
 
 /* Style for select options to match theme */
 option {
-  background-color: var(--lobster-surface);
-  color: var(--lobster-foreground);
+  background-color: var(--gardywork-surface);
+  color: var(--gardywork-foreground);
 }
 
 /* Ensure select elements have proper styling in Firefox */
@@ -587,7 +587,7 @@ select::-ms-expand {
 /* Focus ring */
 .focus-ring {
   @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
-  --tw-ring-offset-color: var(--lobster-background);
+  --tw-ring-offset-color: var(--gardywork-background);
 }
 
 /* Button styles */
@@ -596,13 +596,13 @@ select::-ms-expand {
 }
 
 .btn-secondary {
-  background-color: var(--lobster-surface);
-  color: var(--lobster-text-primary);
-  border: 1px solid var(--lobster-border);
+  background-color: var(--gardywork-surface);
+  color: var(--gardywork-text-primary);
+  border: 1px solid var(--gardywork-border);
   @apply font-medium py-2 px-4 rounded-lg transition-colors;
 }
 .btn-secondary:hover {
-  background-color: var(--lobster-surface-raised);
+  background-color: var(--gardywork-surface-raised);
 }
 
 /* Sidebar width transition */
@@ -613,7 +613,7 @@ select::-ms-expand {
 
 /* Subtle separator line */
 .separator {
-  border-color: var(--lobster-border-subtle);
+  border-color: var(--gardywork-border-subtle);
   border-top-width: 1px;
 }
 
@@ -711,7 +711,7 @@ select::-ms-expand {
 
 /* Skeleton loading */
 .skeleton {
-  background-color: var(--lobster-surface-raised);
+  background-color: var(--gardywork-surface-raised);
   @apply rounded;
   position: relative;
   overflow: hidden;
@@ -855,11 +855,11 @@ select::-ms-expand {
 .shimmer-text {
   background-image: linear-gradient(
     100deg,
-    var(--lobster-text-secondary) 0%,
-    var(--lobster-text-secondary) 42%,
-    var(--lobster-text-primary) 50%,
-    var(--lobster-text-secondary) 58%,
-    var(--lobster-text-secondary) 100%
+    var(--gardywork-text-secondary) 0%,
+    var(--gardywork-text-secondary) 42%,
+    var(--gardywork-text-primary) 50%,
+    var(--gardywork-text-secondary) 58%,
+    var(--gardywork-text-secondary) 100%
   );
   background-size: 200% 100%;
   background-clip: text;
@@ -995,7 +995,7 @@ select::-ms-expand {
   height: 3px;
   overflow: hidden;
   border-radius: 9999px;
-  background: var(--lobster-primary-muted);
+  background: var(--gardywork-primary-muted);
 }
 
 .context-compaction-progress::before {
@@ -1006,8 +1006,8 @@ select::-ms-expand {
   height: 100%;
   width: 55%;
   border-radius: inherit;
-  background: linear-gradient(90deg, transparent 0%, var(--lobster-primary) 50%, transparent 100%);
-  box-shadow: 0 0 8px var(--lobster-primary);
+  background: linear-gradient(90deg, transparent 0%, var(--gardywork-primary) 50%, transparent 100%);
+  box-shadow: 0 0 8px var(--gardywork-primary);
   animation: context-compaction-slide 1.1s ease-in-out infinite;
 }
 
@@ -1016,7 +1016,7 @@ select::-ms-expand {
   height: 3px;
   overflow: hidden;
   border-radius: 9999px;
-  background: var(--lobster-primary-muted);
+  background: var(--gardywork-primary-muted);
 }
 
 .persistence-operation-progress::before {
@@ -1027,7 +1027,7 @@ select::-ms-expand {
   height: 100%;
   width: 45%;
   border-radius: inherit;
-  background: var(--lobster-primary);
+  background: var(--gardywork-primary);
   animation: context-compaction-slide 1.1s ease-in-out infinite;
 }
 

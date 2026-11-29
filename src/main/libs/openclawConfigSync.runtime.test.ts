@@ -4743,7 +4743,7 @@ describe('OpenClawConfigSync runtime config output', () => {
 
   test('writes one Office editing section and slims pristine template sections around user content', async () => {
     const sync = await createSync();
-    const marker = '<!-- LobsterAI managed: do not edit below this line -->';
+    const marker = '<!-- GardyWork managed: do not edit below this line -->';
     const workspaceDir = path.join(stateDir, 'workspace-main');
     const agentsMdPath = path.join(workspaceDir, 'AGENTS.md');
     const userSection = '## My Rules\n\n- Always answer in Chinese.';
@@ -5031,7 +5031,7 @@ describe('OpenClawConfigSync runtime config output', () => {
           driver: 'existing-session',
           attachOnly: true,
           mcpCommand: 'C:/LobsterAI/lobster-browser-mcp.cmd',
-          mcpArgs: ['--lobster-bridge-url=http://127.0.0.1:3210/browser/tool'],
+          mcpArgs: ['--gardywork-bridge-url=http://127.0.0.1:3210/browser/tool'],
         },
       },
     });

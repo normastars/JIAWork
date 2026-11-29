@@ -74,9 +74,9 @@ const runtimeConfig = await fs.readFile(
   return null;
 });
 
-const bridgeUrlArg = process.argv.find((arg) => arg.startsWith('--lobster-bridge-url='));
+const bridgeUrlArg = process.argv.find((arg) => arg.startsWith('--gardywork-bridge-url='));
 const bridgeUrl = bridgeUrlArg
-  ? bridgeUrlArg.slice('--lobster-bridge-url='.length)
+  ? bridgeUrlArg.slice('--gardywork-bridge-url='.length)
   : runtimeConfig?.bridgeUrl || '';
 const bridgeSecret = runtimeConfig?.bridgeSecret || '';
 

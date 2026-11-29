@@ -287,8 +287,8 @@ const AgentTaskRow: React.FC<AgentTaskRowProps> = ({
   // Rows nested under an agent are a level below it: denser, one font step smaller
   // and muted until hovered or selected. Activity rows stand on their own.
   const textSizeClassName = isActivityRow
-    ? 'text-[length:var(--lobster-text-sidebarCompact)]'
-    : 'text-[length:var(--lobster-text-sidebarTask)]';
+    ? 'text-[length:var(--gardywork-text-sidebarCompact)]'
+    : 'text-[length:var(--gardywork-text-sidebarTask)]';
 
   return (
     <div

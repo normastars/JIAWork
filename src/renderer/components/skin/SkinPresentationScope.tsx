@@ -5,22 +5,22 @@ import React, { type CSSProperties } from 'react';
 import type { SkinPresentation } from '../../../shared/skin/presentation';
 import { useSkin } from '../../providers/SkinProvider';
 
-type SkinPresentationStyle = CSSProperties & Record<`--lobster-skin-${string}`, string>;
+type SkinPresentationStyle = CSSProperties & Record<`--gardywork-skin-${string}`, string>;
 
 export const buildSkinPresentationStyle = (
   presentation: SkinPresentation,
 ): SkinPresentationStyle => ({
-  '--lobster-skin-canvas': presentation.palette.canvas,
-  '--lobster-skin-panel': presentation.palette.panel,
-  '--lobster-skin-panel-raised': presentation.palette.panelRaised,
-  '--lobster-skin-accent': presentation.palette.accent,
-  '--lobster-skin-accent-foreground': presentation.palette.accentForeground,
-  '--lobster-skin-accent-alt': presentation.palette.accentAlt,
-  '--lobster-skin-foreground': presentation.palette.foreground,
-  '--lobster-skin-muted': presentation.palette.muted,
-  '--lobster-skin-border': presentation.palette.border,
-  '--lobster-skin-focus-x': `${(presentation.art?.focusX ?? 0.5) * 100}%`,
-  '--lobster-skin-focus-y': `${(presentation.art?.focusY ?? 0.5) * 100}%`,
+  '--gardywork-skin-canvas': presentation.palette.canvas,
+  '--gardywork-skin-panel': presentation.palette.panel,
+  '--gardywork-skin-panel-raised': presentation.palette.panelRaised,
+  '--gardywork-skin-accent': presentation.palette.accent,
+  '--gardywork-skin-accent-foreground': presentation.palette.accentForeground,
+  '--gardywork-skin-accent-alt': presentation.palette.accentAlt,
+  '--gardywork-skin-foreground': presentation.palette.foreground,
+  '--gardywork-skin-muted': presentation.palette.muted,
+  '--gardywork-skin-border': presentation.palette.border,
+  '--gardywork-skin-focus-x': `${(presentation.art?.focusX ?? 0.5) * 100}%`,
+  '--gardywork-skin-focus-y': `${(presentation.art?.focusY ?? 0.5) * 100}%`,
 });
 
 interface SkinPresentationScopeProps extends React.HTMLAttributes<HTMLDivElement> {

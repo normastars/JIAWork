@@ -1,5 +1,5 @@
 import { ModelPresetId } from '@shared/modelPresets/constants';
-import { LobsterAIRequestCapability } from '@shared/providers/lobsterAIRequestOptions';
+import { LobsterAIRequestCapability } from '@shared/providers/gardyworkRequestOptions';
 import { ModelThinkingLevel } from '@shared/providers/modelThinking';
 import { describe, expect, test } from 'vitest';
 

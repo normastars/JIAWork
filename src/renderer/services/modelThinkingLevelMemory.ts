@@ -1,4 +1,4 @@
-import { supportsLobsterAIRequestOptionsV1 } from '@shared/providers/lobsterAIRequestOptions';
+import { supportsLobsterAIRequestOptionsV1 } from '@shared/providers/gardyworkRequestOptions';
 import {
   getModelThinkingLevels,
   type ModelThinkingLevel,

@@ -1,6 +1,6 @@
 import { type AvailableModelPreset, ModelPresetId, modelPresetModelId } from '../../shared/modelPresets/constants';
 import { ProviderName } from '../../shared/providers/constants';
-import { parseLobsterAIRequestCapabilities } from '../../shared/providers/lobsterAIRequestOptions';
+import { parseLobsterAIRequestCapabilities } from '../../shared/providers/gardyworkRequestOptions';
 import { parseModelThinkingConfig } from '../../shared/providers/modelThinking';
 import type { Model } from '../store/slices/modelSlice';
 import { i18nService } from './i18n';

@@ -481,8 +481,8 @@ test('adds fixed capability, client version, and enterprise context headers with
     },
     '2026.7.23',
     {
-      'X-LobsterAI-Account-Mode': 'enterprise',
-      'X-LobsterAI-Enterprise-Id': '1001',
+      'X-GardyWork-Account-Mode': 'enterprise',
+      'X-GardyWork-Enterprise-Id': '1001',
     },
   )).toEqual({
     Authorization: 'Bearer access-token',
@@ -490,8 +490,8 @@ test('adds fixed capability, client version, and enterprise context headers with
     'Content-Type': 'application/json',
     [LOBSTERAI_CLIENT_CAPABILITIES_HEADER]: LOBSTERAI_CLIENT_CAPABILITIES,
     [LOBSTERAI_CLIENT_VERSION_HEADER]: '2026.7.23',
-    'X-LobsterAI-Account-Mode': 'enterprise',
-    'X-LobsterAI-Enterprise-Id': '1001',
+    'X-GardyWork-Account-Mode': 'enterprise',
+    'X-GardyWork-Enterprise-Id': '1001',
   });
 });
 

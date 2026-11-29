@@ -1,7 +1,7 @@
 import { AgentId, AgentModelSelectionMode, AgentSource } from '@shared/agent/constants';
 import { ModelPresetId } from '@shared/modelPresets/constants';
 import { ProviderName } from '@shared/providers/constants';
-import { LobsterAIRequestCapability } from '@shared/providers/lobsterAIRequestOptions';
+import { LobsterAIRequestCapability } from '@shared/providers/gardyworkRequestOptions';
 import { ModelThinkingLevel } from '@shared/providers/modelThinking';
 import { expect, test } from 'vitest';
 

@@ -39,14 +39,14 @@
   position: relative;
   flex-shrink: 0;
   box-sizing: content-box;
-  width: var(--lobster-slides-thumb-width, 150px);
-  aspect-ratio: var(--lobster-slides-thumb-ratio, 16 / 9);
+  width: var(--gardywork-slides-thumb-width, 150px);
+  aspect-ratio: var(--gardywork-slides-thumb-ratio, 16 / 9);
   overflow: hidden;
   background: #fff;
   border: 1px solid rgba(128, 128, 128, .3);
   border-radius: 3px;
 }
-.lobster-slides-thumb-frame > .lobster-slide { transform-origin: 0 0; transform: scale(var(--lobster-slides-thumb-scale, 1)); }
+.lobster-slides-thumb-frame > .lobster-slide { transform-origin: 0 0; transform: scale(var(--gardywork-slides-thumb-scale, 1)); }
 .lobster-slides-thumb:hover .lobster-slides-thumb-frame { border-color: rgba(128, 128, 128, .6); }
 .lobster-slides-thumb[aria-selected="true"] .lobster-slides-thumb-frame { outline: 2px solid #d35230; outline-offset: 1px; }
 .lobster-slides-drop-before { box-shadow: 0 -5px 0 -3px #d35230; }
@@ -118,19 +118,19 @@
   position: absolute;
   z-index: 3;
   padding: 6px 12px;
-  border: 1px solid var(--lobster-border);
+  border: 1px solid var(--gardywork-border);
   border-radius: 999px;
-  background: var(--lobster-surface);
-  color: var(--lobster-foreground);
+  background: var(--gardywork-surface);
+  color: var(--gardywork-foreground);
   box-shadow: 0 4px 20px rgba(0, 0, 0, .12), 0 1px 4px rgba(0, 0, 0, .05);
-  font-size: var(--lobster-text-xs);
-  line-height: var(--lobster-leading-xs);
-  font-weight: var(--lobster-ui-font-weight-medium, 500);
+  font-size: var(--gardywork-text-xs);
+  line-height: var(--gardywork-leading-xs);
+  font-weight: var(--gardywork-ui-font-weight-medium, 500);
   white-space: nowrap;
   transform: translateX(-100%);
   transition: background-color .15s;
 }
-.lobster-slides-chat-action:hover { background: var(--lobster-surface-raised); }
+.lobster-slides-chat-action:hover { background: var(--gardywork-surface-raised); }
 
 /* The drawn slide. Office emboldens and slants fonts without those faces; the app shell turns
    synthesis off, so slides turn it back on. */
@@ -167,12 +167,12 @@
 .lobster-slide-paragraph[data-bullet]::before {
   content: attr(data-bullet);
   display: inline-block;
-  min-width: var(--lobster-bullet-width, 0);
-  padding-right: var(--lobster-bullet-gap, 0);
+  min-width: var(--gardywork-bullet-width, 0);
+  padding-right: var(--gardywork-bullet-gap, 0);
   text-indent: 0;
-  color: var(--lobster-bullet-color, inherit);
-  font-family: var(--lobster-bullet-font, inherit);
-  font-size: var(--lobster-bullet-size, 1em);
+  color: var(--gardywork-bullet-color, inherit);
+  font-family: var(--gardywork-bullet-font, inherit);
+  font-size: var(--gardywork-bullet-size, 1em);
 }
 /* The app styles tables in chat content; a slide's table starts from nothing. */
 .lobster-slide .lobster-slide-table { position: absolute; left: 0; top: 0; margin: 0; border-collapse: collapse; border-spacing: 0; table-layout: fixed; }

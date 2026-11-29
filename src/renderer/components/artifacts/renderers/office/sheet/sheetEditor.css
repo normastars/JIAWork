@@ -16,7 +16,7 @@
   padding: 10px 12px 12px;
   border: 1px solid rgba(128, 128, 128, .25);
   border-radius: 8px;
-  background: var(--lobster-bg, #fff);
+  background: var(--gardywork-bg, #fff);
   box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
   font-size: 12px;
 }
@@ -129,7 +129,7 @@
   padding: 4px 10px 4px 8px;
   border: 1px solid rgba(128, 128, 128, .28);
   border-radius: 999px;
-  background: var(--lobster-bg, #fff);
+  background: var(--gardywork-bg, #fff);
   color: #1f2328;
   box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
   font-size: 12px;

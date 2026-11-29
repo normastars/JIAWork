@@ -303,7 +303,7 @@ const AgentTreeNode: React.FC<AgentTreeNodeProps> = ({
             type="button"
             ref={rowButton}
             onClick={handleAgentClick}
-            className={`flex h-full min-w-0 items-center gap-2.5 rounded-full pl-2 text-left text-[length:var(--lobster-text-sidebarCompact)] font-normal text-foreground ${agent.updateRevision ? '' : 'flex-1'}`}
+            className={`flex h-full min-w-0 items-center gap-2.5 rounded-full pl-2 text-left text-[length:var(--gardywork-text-sidebarCompact)] font-normal text-foreground ${agent.updateRevision ? '' : 'flex-1'}`}
             role="treeitem"
             aria-level={1}
             aria-expanded={agent.isExpanded}
@@ -470,20 +470,20 @@ const AgentTreeNode: React.FC<AgentTreeNodeProps> = ({
                 <button
                   type="button"
                   onClick={() => onRetryLoadTasks(agent.id)}
-                  className="-ml-[6px] flex h-[30px] w-[calc(100%+12px)] items-center rounded-full pl-9 pr-2.5 text-left text-[length:var(--lobster-text-sidebarTask)] text-red-500 transition-colors hover:bg-red-500/10"
+                  className="-ml-[6px] flex h-[30px] w-[calc(100%+12px)] items-center rounded-full pl-9 pr-2.5 text-left text-[length:var(--gardywork-text-sidebarTask)] text-red-500 transition-colors hover:bg-red-500/10"
                 >
                   {i18nService.t('myAgentSidebarLoadFailed')}
                 </button>
               )}
 
               {agent.isLoadingTasks && !hasVisibleTasks && (
-                <div className="-ml-[6px] flex h-[30px] w-[calc(100%+12px)] items-center pl-9 pr-2.5 text-[length:var(--lobster-text-sidebarTask)] text-secondary">
+                <div className="-ml-[6px] flex h-[30px] w-[calc(100%+12px)] items-center pl-9 pr-2.5 text-[length:var(--gardywork-text-sidebarTask)] text-secondary">
                   {i18nService.t('loading')}
                 </div>
               )}
 
               {!agent.isLoadingTasks && !agent.hasLoadError && !hasVisibleTasks && (
-                <div className="-ml-[6px] flex h-[30px] w-[calc(100%+12px)] items-center pl-9 pr-2.5 text-[length:var(--lobster-text-sidebarTask)] text-secondary">
+                <div className="-ml-[6px] flex h-[30px] w-[calc(100%+12px)] items-center pl-9 pr-2.5 text-[length:var(--gardywork-text-sidebarTask)] text-secondary">
                   {i18nService.t('myAgentSidebarNoTasks')}
                 </div>
               )}
@@ -512,7 +512,7 @@ const AgentTreeNode: React.FC<AgentTreeNodeProps> = ({
                 <button
                   type="button"
                   onClick={() => onRetryLoadTasks(agent.id)}
-                  className="-ml-[6px] flex h-[30px] w-[calc(100%+12px)] items-center rounded-full pl-9 pr-2.5 text-left text-[length:var(--lobster-text-sidebarTask)] text-red-500 transition-colors hover:bg-red-500/10"
+                  className="-ml-[6px] flex h-[30px] w-[calc(100%+12px)] items-center rounded-full pl-9 pr-2.5 text-left text-[length:var(--gardywork-text-sidebarTask)] text-red-500 transition-colors hover:bg-red-500/10"
                 >
                   {i18nService.t('myAgentSidebarLoadFailed')}
                 </button>

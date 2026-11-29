@@ -6,7 +6,7 @@
 
 /** Set on the editor host while an IME composes; see wordEditor.css. */
 const COMPOSING_CLASS = 'lobster-word-composing';
-const PREEDIT_SIZE_PROPERTY = '--lobster-word-preedit-size';
+const PREEDIT_SIZE_PROPERTY = '--gardywork-word-preedit-size';
 const PAGES_LAYER_CLASS = 'docx-pages';
 const PAGE_CLASS = 'docx-page';
 const PAGE_SELECTOR = `.${PAGE_CLASS}`;

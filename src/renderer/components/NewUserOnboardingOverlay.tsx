@@ -434,7 +434,7 @@ const TypewriterPromptPreview: React.FC<{
         }}
       />
       <div
-        className="absolute flex items-center text-sm font-normal leading-[var(--lobster-leading-prompt)] text-foreground"
+        className="absolute flex items-center text-sm font-normal leading-[var(--gardywork-leading-prompt)] text-foreground"
         style={{
           top: textRect.top + PROMPT_TEXTAREA_PADDING_TOP,
           left: textRect.left + PROMPT_TEXTAREA_PADDING_LEFT,

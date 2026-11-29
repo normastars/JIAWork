@@ -7,10 +7,10 @@ afterEach(() => i18nService.setLanguage('zh', { persist: false }));
 
 test('shows the current expert title for a previously saved main agent name', () => {
   i18nService.setLanguage('zh', { persist: false });
-  expect(getAgentDisplayName({ id: 'main', name: '嘉迪助手' })).toBe('嘉迪专家');
+  expect(getAgentDisplayName({ id: 'main', name: '嘉迪助手' })).toBe('默认智能体');
 
   i18nService.setLanguage('en', { persist: false });
-  expect(getAgentDisplayName({ id: 'main', name: '嘉迪助手' })).toBe('GARDY Expert');
+  expect(getAgentDisplayName({ id: 'main', name: '嘉迪助手' })).toBe('Default Agent');
 });
 
 test('preserves a custom main expert name', () => {

@@ -26,12 +26,12 @@
 .image-creation-scrollbar:hover::-webkit-scrollbar-thumb,
 .image-creation-scrollbar:focus-visible::-webkit-scrollbar-thumb,
 .image-creation-scrollbar[data-scrolling]::-webkit-scrollbar-thumb {
-  background-color: color-mix(in srgb, var(--lobster-scroll-thumb) 70%, transparent);
+  background-color: color-mix(in srgb, var(--gardywork-scroll-thumb) 70%, transparent);
 }
 
 .image-creation-scrollbar::-webkit-scrollbar-thumb:hover,
 .image-creation-scrollbar::-webkit-scrollbar-thumb:active {
-  background-color: var(--lobster-scroll-thumb-hover);
+  background-color: var(--gardywork-scroll-thumb-hover);
 }
 
 .image-creation-detail-scroll[data-more-content="true"] {
@@ -51,13 +51,13 @@
 .image-creation-prompt-fade-top {
   top: 1px;
   border-radius: 12px 0 0 0;
-  background: linear-gradient(to bottom, var(--lobster-background), transparent);
+  background: linear-gradient(to bottom, var(--gardywork-background), transparent);
 }
 
 .image-creation-prompt-fade-bottom {
   bottom: 1px;
   border-radius: 0 0 0 12px;
-  background: linear-gradient(to top, var(--lobster-background), transparent);
+  background: linear-gradient(to top, var(--gardywork-background), transparent);
 }
 
 /* Text and the caret must remain fully visible while selecting or editing. */

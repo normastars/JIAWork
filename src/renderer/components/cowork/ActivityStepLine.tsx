@@ -37,7 +37,7 @@ const STEP_ICONS: Record<
 
 // Icons are sized in em so they follow the user's UI font size; a line's
 // text starts past its icon (1em of text-sm) and the 0.375rem gap.
-const ICON_TEXT_INDENT_CLASS = 'pl-[calc(var(--lobster-text-sm)+0.375rem)]';
+const ICON_TEXT_INDENT_CLASS = 'pl-[calc(var(--gardywork-text-sm)+0.375rem)]';
 
 const hasStepIcon = (kind: ActivityStepKind | undefined): kind is Exclude<ActivityStepKind, typeof ActivityStepKind.Thinking> => (
   kind !== undefined && kind !== ActivityStepKind.Thinking

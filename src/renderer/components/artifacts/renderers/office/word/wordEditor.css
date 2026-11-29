@@ -10,7 +10,7 @@
 /* Lines paint at font size 0 around their runs. IME text typed into an empty line lands outside
    any run, so it needs the size of the text it will become (set in wordComposition.ts). */
 .lobster-word-surface.lobster-word-composing .docx-line:not(:has(.layout-run)) {
-  font-size: var(--lobster-word-preedit-size) !important;
+  font-size: var(--gardywork-word-preedit-size) !important;
 }
 .lobster-word-surface .docx-page { background: white; box-shadow: 0 1px 5px rgba(0, 0, 0, .12); }
 .dark .lobster-word-mount { background: #26292d; }

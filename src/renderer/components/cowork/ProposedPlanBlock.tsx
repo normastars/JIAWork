@@ -34,9 +34,9 @@ const ACTION_FEEDBACK_DURATION_MS = 1500;
 // below the conversation's own markdown headings.
 const PLAN_MARKDOWN_CLASS = [
   'prose dark:prose-invert max-w-none',
-  '[&_h1]:!text-[length:var(--lobster-text-markdownH3)]',
-  '[&_h2]:!text-[length:var(--lobster-text-markdownH3)]',
-  '[&_h3]:!text-[length:var(--lobster-text-markdownH4)]',
+  '[&_h1]:!text-[length:var(--gardywork-text-markdownH3)]',
+  '[&_h2]:!text-[length:var(--gardywork-text-markdownH3)]',
+  '[&_h3]:!text-[length:var(--gardywork-text-markdownH4)]',
 ].join(' ');
 
 const getPlanAnalyticsParams = (content: string) => ({
