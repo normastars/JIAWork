@@ -331,7 +331,7 @@ test('upgrades the previous English GARDY default agent name during migration', 
   createLegacyDatabase(userDataPath);
 
   const legacyDb = new Database(path.join(userDataPath, DB_FILENAME));
-  legacyDb.prepare("UPDATE agents SET name = 'GARDY AI Workbench' WHERE id = 'main'").run();
+  legacyDb.prepare("UPDATE agents SET name = 'GardyWork' WHERE id = 'main'").run();
   legacyDb.close();
 
   const store = await SqliteStore.create(userDataPath);

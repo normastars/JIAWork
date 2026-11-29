@@ -8,7 +8,7 @@
  * Usage:
  *   import { t, setLanguage } from './i18n';
  *   setLanguage('en');
- *   const label = t('trayShowWindow'); // "Open GARDY AI Workbench"
+ *   const label = t('trayShowWindow'); // "Open GardyWork"
  *   const msg = t('imMissingCredentials', { fields: 'appId, appSecret' });
  */
 
@@ -492,10 +492,10 @@ const translations: Record<LanguageType, Record<string, string>> = {
     dshPlanProviderName: 'Plan',
 
     // Tray menu
-    trayShowWindow: 'Open GARDY AI Workbench',
+    trayShowWindow: 'Open GardyWork',
     trayNewTask: 'New Task',
     trayViewCompletedTask: 'View Completed Task',
-    trayCompletedTaskTooltip: 'GARDY AI Workbench - {count} completed task(s)',
+    trayCompletedTaskTooltip: 'GardyWork - {count} completed task(s)',
     traySettings: 'Settings',
     trayQuit: 'Quit',
 
@@ -705,15 +705,15 @@ const translations: Record<LanguageType, Record<string, string>> = {
     enterpriseMediaQuotaUnavailable: 'Media generation quota is unavailable for this team.',
 
     // Data migration dialogs
-    dataMigrationBackupDialogTitle: 'Back Up GARDY AI Workbench Data',
-    dataMigrationRestoreDialogTitle: 'Import GARDY AI Workbench Data Backup',
-    dataMigrationBackupArchiveFilter: 'GARDY AI Workbench Backup',
+    dataMigrationBackupDialogTitle: 'Back Up GardyWork Data',
+    dataMigrationRestoreDialogTitle: 'Import GardyWork Data Backup',
+    dataMigrationBackupArchiveFilter: 'GardyWork Backup',
     dataMigrationAllFilesFilter: 'All Files',
     dataMigrationBackupBlockedByActiveWorkloads:
       'An agent or scheduled task is still running. Stop it or wait for it to finish before backing up.',
-    dataMigrationRestoreProgressTitle: 'Importing GARDY AI Workbench data',
+    dataMigrationRestoreProgressTitle: 'Importing GardyWork data',
     dataMigrationRestoreProgressDesc:
-      'Restoring the backup and validating data. GARDY AI Workbench will restart automatically when finished.',
+      'Restoring the backup and validating data. GardyWork will restart automatically when finished.',
     dataMigrationRestoreProgressWarning:
       'Do not close the app or restart the computer, or the migration may be interrupted.',
 

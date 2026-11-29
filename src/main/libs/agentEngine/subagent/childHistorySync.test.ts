@@ -9,10 +9,10 @@ import {
 
 describe('subagent child history sync', () => {
   test('normalizes outbound subagent prompts to the visible user request', () => {
-    const rawOutboundPrompt = `[GARDY AI Workbench system instructions]
+    const rawOutboundPrompt = `[GardyWork system instructions]
 hidden setup
 
-[Context bridge from previous GARDY AI Workbench conversation]
+[Context bridge from previous GardyWork conversation]
 previous context
 
 [Current user request]

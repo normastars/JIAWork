@@ -4667,7 +4667,7 @@ describe('OpenClawConfigSync runtime config output', () => {
     const agentsMd = fs.readFileSync(agentsMdPath, 'utf8');
     expect(agentsMd).toContain('所有面向用户的说明、分析、结论、提问和最终回复必须使用简体中文。');
     expect(agentsMd).toContain('生成 Word、Excel、PPT、Markdown、网页或其他交付内容时');
-    expect(agentsMd).toContain('GARDY AI Workbench does not support sandbox browser execution in this version.');
+    expect(agentsMd).toContain('GardyWork does not support sandbox browser execution in this version.');
     expect(agentsMd).toContain('For every `browser` tool call, set `target="host"` explicitly.');
     expect(agentsMd).toContain('never tell the user to enable Chrome remote debugging');
   });

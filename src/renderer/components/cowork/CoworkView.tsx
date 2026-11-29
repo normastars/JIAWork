@@ -97,7 +97,6 @@ export interface CoworkViewProps {
   onRequestAppSettings?: (options?: SettingsOpenOptions) => void;
   onShowSkills?: () => void;
   onShowKits?: () => void;
-  showVoiceInput?: boolean;
   isSidebarCollapsed?: boolean;
   onToggleSidebar?: () => void;
   onNewChat?: () => void;
@@ -112,7 +111,6 @@ const CoworkView: React.FC<CoworkViewProps> = ({
   onRequestAppSettings,
   onShowSkills,
   onShowKits,
-  showVoiceInput = true,
   isSidebarCollapsed,
   onToggleSidebar,
   onNewChat,
@@ -928,7 +926,6 @@ const CoworkView: React.FC<CoworkViewProps> = ({
           <CoworkSessionDetail
             onManageSkills={onShowSkills}
             onManageKits={onShowKits}
-            showVoiceInput={showVoiceInput}
             onContinue={handleContinueSession}
             onStop={handleStopSession}
             isSidebarCollapsed={isSidebarCollapsed}
@@ -1000,7 +997,6 @@ const CoworkView: React.FC<CoworkViewProps> = ({
                   showAgentSelector={true}
                   onManageSkills={onShowSkills}
                   onManageKits={onShowKits}
-                  showVoiceInput={showVoiceInput}
                   onGoalCommand={handleStartGoalSession}
                 />
                 <EnterpriseQuotaPrompt

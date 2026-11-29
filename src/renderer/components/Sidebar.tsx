@@ -42,9 +42,6 @@ import SidebarToggleIcon from './icons/SidebarToggleIcon';
 import SkillIcon from './icons/SkillIcon';
 import TrashIcon from './icons/TrashIcon';
 import LoginButton from './LoginButton';
-import LowCreditPurchaseOfferCard from './LowCreditPurchaseOfferCard';
-import SidebarExperienceSlot from './SidebarExperienceSlot';
-import { useSidebarPurchaseGuide } from './useSidebarPurchaseGuide';
 import { useIsWindowFullscreen } from './window/useIsWindowFullscreen';
 
 interface SidebarProps {

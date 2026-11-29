@@ -2045,7 +2045,6 @@ const App: React.FC = () => {
                 onRequestAppSettings={handleShowSettings}
                 onShowSkills={activeEnterpriseConfig.ui?.skills === 'hide' ? undefined : handleShowSkills}
                 onShowKits={activeEnterpriseConfig.ui?.kits === 'hide' ? undefined : handleShowKits}
-                showVoiceInput={activeEnterpriseConfig.ui?.login !== 'hide'}
                 isSidebarCollapsed={isSidebarCollapsed}
                 onToggleSidebar={handleToggleSidebar}
                 onNewChat={handleNewChat}
