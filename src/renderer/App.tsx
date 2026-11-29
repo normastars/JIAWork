@@ -48,7 +48,8 @@ import EngineStartupOverlay from './components/cowork/EngineStartupOverlay';
 import ExpertPlazaView from './components/experts/ExpertPlazaView';
 import FeedbackDialog from './components/feedback/FeedbackDialog';
 import LibraryView from './components/library/LibraryView';
-import FirstRunLoginIntroduction from './components/login/FirstRunLoginIntroduction';
+// TEMP: login disabled — FirstRunLoginIntroduction is not rendered (see below).
+// import FirstRunLoginIntroduction from './components/login/FirstRunLoginIntroduction';
 import { ScheduledTasksView } from './components/scheduledTasks';
 import Settings, { type SettingsOpenOptions } from './components/Settings';
 import Sidebar from './components/Sidebar';
@@ -762,7 +763,7 @@ const App: React.FC = () => {
   }, [dispatch]);
 
   const handleShowKits = useCallback(() => {
-    setMainView(MainView.Kits);
+    setMainView(MainView.Experts);
   }, []);
 
   const handleShowExperts = useCallback((event?: Event) => {
@@ -833,12 +834,10 @@ const App: React.FC = () => {
   const handleSkillsConnectorsSectionChange = useCallback((section: SkillsConnectorsSection) => {
     if (section === SkillsConnectorsSection.Connectors) {
       handleShowMcp();
-    } else if (section === SkillsConnectorsSection.Kits) {
-      handleShowKits();
     } else {
       handleShowSkills();
     }
-  }, [handleShowKits, handleShowMcp, handleShowSkills]);
+  }, [handleShowMcp, handleShowSkills]);
 
   const openHomeWithKit = useCallback((kitId: string, text?: string) => {
     dispatch(setActiveKitIds([kitId]));
@@ -1204,6 +1203,14 @@ const App: React.FC = () => {
     setMainView(MainView.Cowork);
     setIsNewUserOnboardingDismissed(true);
   }, [acceptPrivacyAgreement]);
+
+  // TEMP: login is disabled; enter guest mode automatically on first run.
+  // Remove this effect when login is re-integrated.
+  useEffect(() => {
+    if (shouldShowNewUserOnboarding) {
+      void handleFirstRunGuest();
+    }
+  }, [shouldShowNewUserOnboarding, handleFirstRunGuest]);
 
   const handlePermissionResponse = useCallback(async (result: CoworkPermissionResult) => {
     if (!pendingPermission) return false;
@@ -1632,7 +1639,7 @@ const App: React.FC = () => {
       void companion.consumeMainPage().then(page => {
         if (page === DesktopCompanionMainPage.Kits || page === DesktopCompanionMainPage.Skills) {
           setShowSettings(false);
-          setMainView(page === DesktopCompanionMainPage.Kits ? MainView.Kits : MainView.Skills);
+          setMainView(page === DesktopCompanionMainPage.Kits ? MainView.Experts : MainView.Skills);
         }
       }).catch(error => console.error('[DesktopCompanion] failed to open the requested page', error));
     };
@@ -1955,9 +1962,7 @@ const App: React.FC = () => {
           activeView={mainView}
           onShowCowork={handleShowCowork}
           onShowScheduledTasks={handleShowScheduledTasks}
-          onShowKits={handleShowKits}
           onShowSkills={handleShowSkills}
-          onShowConnectors={handleShowMcp}
           onShowExperts={handleShowExperts}
           onShowLibrary={handleShowLibrary}
           onNewChat={handleNewChat}
@@ -1992,17 +1997,15 @@ const App: React.FC = () => {
                 : null}
               onCancelDestination={handleCancelStartupDestination}
             />
-            {mainView === MainView.Skills || mainView === MainView.Connectors || mainView === MainView.Kits ? (
+            {mainView === MainView.Skills || mainView === MainView.Connectors ? (
               <SkillsAndConnectorsView
-                activeSection={mainView === MainView.Connectors ? SkillsConnectorsSection.Connectors : mainView === MainView.Kits ? SkillsConnectorsSection.Kits : SkillsConnectorsSection.Skills}
+                activeSection={mainView === MainView.Connectors ? SkillsConnectorsSection.Connectors : SkillsConnectorsSection.Skills}
                 onSectionChange={handleSkillsConnectorsSectionChange}
                 isSidebarCollapsed={isSidebarCollapsed}
                 onToggleSidebar={handleToggleSidebar}
                 onNewChat={handleNewChat}
                 onCreateSkillByChat={handleCreateSkillByChat}
                 onUseSkill={handleSkillUse}
-                onTryAsking={handleKitTryAsking}
-                onUseKit={handleKitUse}
                 updateBadge={collapsedHeaderUpdateBadge}
                 skillsReadOnly={enterpriseConfig?.ui?.skills === 'readonly'}
               />
@@ -2019,6 +2022,8 @@ const App: React.FC = () => {
                 isSidebarCollapsed={isSidebarCollapsed}
                 onToggleSidebar={handleToggleSidebar}
                 onNewChat={handleNewChat}
+                onTryAsking={handleKitTryAsking}
+                onUseKit={handleKitUse}
                 updateBadge={collapsedHeaderUpdateBadge}
                 onSummon={handleExpertSummon}
               />
@@ -2057,9 +2062,10 @@ const App: React.FC = () => {
             <AppUpdateBlockingPanel updateState={appUpdateState} />
           </AppUpdateInteractionOverlay>
         )}
-        {shouldShowNewUserOnboarding && (
+        {/* TEMP: login gate disabled; guest mode is entered automatically above. */}
+        {/* {shouldShowNewUserOnboarding && (
           <FirstRunLoginIntroduction onContinueAsGuest={handleFirstRunGuest} />
-        )}
+        )} */}
       </div>
 
       <EngineFailureOverlay

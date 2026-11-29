@@ -559,7 +559,7 @@ export interface CoworkMessageMetadata {
     /** Local origin ownership survives history reconciliation and process reload. */
     usageContext?: { sessionId: string; ownerAccountKey: string; serverBaseUrl: string };
   };
-  /** User messages: credits and tokens the turn consumed on LobsterAI models. */
+  /** User messages: credits and tokens the turn consumed on GardyWork models. */
   turnUsage?: CoworkTurnUsage;
   /** Server media task IDs created by this turn; prices are read from the server. */
   turnMediaTaskIds?: string[];

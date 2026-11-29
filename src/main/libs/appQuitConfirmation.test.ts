@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { APP_NAME } from '../appConstants';
-
 const mocks = vi.hoisted(() => ({
   quit: vi.fn(),
   focus: vi.fn(),
@@ -103,13 +101,13 @@ describe('AppQuitConfirmationGate', () => {
 describe('buildAppQuitConfirmationOptions', () => {
   test('builds an app-icon alert with Quit as default and Cancel as escape', () => {
     const options = buildAppQuitConfirmationOptions({
-      appName: 'LobsterAI',
+      appName: 'GardyWork',
       translate: key => `<${key}>`,
     });
 
     expect(options).toEqual({
       type: 'none',
-      title: 'LobsterAI',
+      title: 'GardyWork',
       message: '<appQuitConfirmTitle>',
       detail: '<appQuitConfirmDetail>',
       buttons: ['<appQuitConfirmQuit>', '<appQuitConfirmCancel>'],
@@ -123,7 +121,7 @@ describe('buildAppQuitConfirmationOptions', () => {
 
   test('warns that unsafe Markdown edits will be lost and defaults to Cancel', () => {
     const options = buildAppQuitConfirmationOptions({
-      appName: 'LobsterAI',
+      appName: 'GardyWork',
       translate: key => `<${key}>`,
       hasUnsafeMarkdownEdits: true,
     });
@@ -158,7 +156,7 @@ describe('showAppQuitConfirmation', () => {
     expect(mocks.focus).toHaveBeenCalledWith({ steal: true });
     expect(mocks.showMessageBox).toHaveBeenCalledTimes(1);
     const [options] = mocks.showMessageBox.mock.calls[0];
-    expect(options).toMatchObject({ type: 'none', title: APP_NAME, noLink: true });
+    expect(options).toMatchObject({ type: 'none', title: 'GardyWork', noLink: true });
     expect(options.buttons).toHaveLength(2);
     expect(options.message).not.toBe('appQuitConfirmTitle');
     expect(options.detail).not.toBe('appQuitConfirmDetail');

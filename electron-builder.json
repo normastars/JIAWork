@@ -1,7 +1,7 @@
 {
-  "appId": "com.lobsterai.app",
+  "appId": "com.gardywork.app",
   "productName": "嘉迪 AI 工作台",
-  "executableName": "LobsterAI",
+  "executableName": "GardyWork",
   "directories": {
     "output": "release"
   },
@@ -85,7 +85,7 @@
   "protocols": [
     {
       "name": "嘉迪 AI 工作台",
-      "schemes": ["lobsterai"]
+      "schemes": ["gardywork"]
     }
   ],
   "mac": {

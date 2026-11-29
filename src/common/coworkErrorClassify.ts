@@ -9,7 +9,7 @@ import { ProviderName } from '../shared/providers/constants';
 
 export const CoworkErrorI18nKey = {
   AuthInvalid: 'coworkErrorAuthInvalid',
-  LobsterAILoginExpired: 'coworkErrorLobsterAILoginExpired',
+  LobsterAILoginExpired: 'coworkErrorGardyWorkLoginExpired',
   OAuthInvalid: 'coworkErrorOAuthInvalid',
   ModelAccessDenied: 'coworkErrorModelAccessDenied',
   QuotaExhausted: 'coworkErrorQuotaExhausted',

@@ -24,7 +24,7 @@ function isWindows(target) {
 }
 
 function payloadName(version, silent = false) {
-  return `lobsterai-${version}${silent ? '-silent' : ''}.nsis.7z`;
+  return `gardywork-${version}${silent ? '-silent' : ''}.nsis.7z`;
 }
 
 function artifactUrl(base, keyfrom, name) {
@@ -36,19 +36,19 @@ function artifactPlan(identity) {
   const { target, version, keyfrom, silent = false } = identity;
   const suffix = silent ? '-silent' : '';
   if (isWindows(target)) {
-    const artifacts = [{ kind: ArtifactKind.Installer, name: `lobsterai-${version}${suffix}.exe`, source: `LobsterAI-Setup-x64-${version}-${keyfrom}${suffix}.exe` }];
+    const artifacts = [{ kind: ArtifactKind.Installer, name: `gardywork-${version}${suffix}.exe`, source: `GardyWork-Setup-x64-${version}-${keyfrom}${suffix}.exe` }];
     if (target === ReleaseTarget.WinWeb) artifacts.push(
-      { kind: ArtifactKind.WebInstaller, name: `lobsterai-${version}-web${suffix}.exe`, source: `nsis-web/LobsterAI-WebSetup-x64-${version}-${keyfrom}${suffix}.exe` },
-      { kind: ArtifactKind.Payload, name: payloadName(version, silent), source: `nsis-web/lobsterai-${version}-x64.nsis.7z` },
+      { kind: ArtifactKind.WebInstaller, name: `gardywork-${version}-web${suffix}.exe`, source: `nsis-web/GardyWork-WebSetup-x64-${version}-${keyfrom}${suffix}.exe` },
+      { kind: ArtifactKind.Payload, name: payloadName(version, silent), source: `nsis-web/gardywork-${version}-x64.nsis.7z` },
     );
     return artifacts;
   }
   if (target === ReleaseTarget.LinuxX64) return [
-    { kind: ArtifactKind.Installer, name: `lobsterai-${version}-x64.AppImage`, extension: '.AppImage' },
-    { kind: ArtifactKind.Installer, name: `lobsterai-${version}-amd64.deb`, extension: '.deb' },
+    { kind: ArtifactKind.Installer, name: `gardywork-${version}-x64.AppImage`, extension: '.AppImage' },
+    { kind: ArtifactKind.Installer, name: `gardywork-${version}-amd64.deb`, extension: '.deb' },
   ];
   const arch = target.slice('mac-'.length);
-  return [{ kind: ArtifactKind.Installer, name: `lobsterai-${version}-${arch}.dmg`, source: `LobsterAI-darwin-${arch}-${version}-${keyfrom}.dmg` }];
+  return [{ kind: ArtifactKind.Installer, name: `gardywork-${version}-${arch}.dmg`, source: `GardyWork-darwin-${arch}-${version}-${keyfrom}.dmg` }];
 }
 
 async function fileDigest(file) {

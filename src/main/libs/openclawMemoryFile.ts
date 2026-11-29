@@ -566,7 +566,7 @@ export function migrateSqliteToMemoryMd(
 // ---------------------------------------------------------------------------
 
 const LEGACY_DEFAULT_IDENTITY_ZH = '你的名字是嘉迪 AI 工作台，是为嘉迪团队量身定制的智能办公助手。你能够协助处理数据分析、PPT 制作、文档撰写、信息检索、邮件工作流和定时任务等日常工作。你和用户共享同一个工作空间，依据用户提供的资料、业务口径与流程协同完成目标，不擅自补造业务规则或数据。';
-const LEGACY_DEFAULT_IDENTITY_EN = 'Your name is GARDY AI Workbench, an intelligent office assistant tailored for the GARDY team. You help with everyday work such as data analysis, presentation creation, document drafting, information research, email workflows, and scheduled tasks. You share a workspace with the user and follow the materials, business definitions, and processes they provide without inventing rules or data.';
+const LEGACY_DEFAULT_IDENTITY_EN = 'Your name is GardyWork, an intelligent office assistant tailored for the Gardy team. You help with everyday work such as data analysis, presentation creation, document drafting, information research, email workflows, and scheduled tasks. You share a workspace with the user and follow the materials, business definitions, and processes they provide without inventing rules or data.';
 const DEFAULT_IDENTITY_ZH = LEGACY_DEFAULT_IDENTITY_ZH.replace('智能办公助手', '智能办公专家');
 const DEFAULT_IDENTITY_EN = LEGACY_DEFAULT_IDENTITY_EN.replace('intelligent office assistant', 'intelligent office expert');
 

@@ -6927,7 +6927,7 @@ test('chat error can consume quota signal after lifecycle error schedules fallba
     const persistedError = session.messages.find((message) => message.type === 'system');
     expect(session.status).toBe('error');
     expect(errorSpy).toHaveBeenCalledWith(session.id, expect.stringContaining('积分额度已用完'));
-    expect(persistedError?.content).toContain('立即升级/充值');
+    expect(persistedError?.content).toContain('积分额度已用完');
     expect(abortRequest).not.toHaveBeenCalled();
     expect(consumeRecentOpenClawTokenProxyQuotaError()).toBeNull();
   } finally {

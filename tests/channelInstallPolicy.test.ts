@@ -2,9 +2,6 @@ import { spawnSync } from 'node:child_process';
 
 import { describe, expect, test } from 'vitest';
 
-import builderConfig from '../electron-builder.json';
-import packageJson from '../package.json';
-
 const runChannelDryRun = (args: string[], env: NodeJS.ProcessEnv = {}) => (
   spawnSync(process.execPath, ['scripts/dist-win-channel.cjs', ...args, '--dry-run'], {
     cwd: process.cwd(),
@@ -42,7 +39,7 @@ const readWebArtifactName = (silentOnDoubleClick: boolean) => (
         LOBSTERAI_CHANNEL_BUILD: '1',
         LOBSTERAI_SILENT_ON_DOUBLE_CLICK: silentOnDoubleClick ? '1' : '0',
         LOBSTERAI_WEB_INSTALLER: '1',
-        LOBSTERAI_WEB_PKG_URL: 'https://cdn.example.test/LobsterAI.nsis.7z',
+        LOBSTERAI_WEB_PKG_URL: 'https://cdn.example.test/GardyWork.nsis.7z',
       },
       encoding: 'utf8',
     },
@@ -104,11 +101,11 @@ describe('channel installer build flags', () => {
 describe('web installer build flags', () => {
   test('builds codown web installers in one pass with the final payload URL', () => {
     const result = runWebDryRun(['--keyfrom', 'dictbind', '--codown', '--silent'], {
-      CODOWN_PUBLIC_BASE_URL: 'https://downloads.example.test/lobsterai',
+      CODOWN_PUBLIC_BASE_URL: 'https://downloads.example.test/gardywork',
     });
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('mode=full-build-with-codown-url');
-    expect(result.stdout).toMatch(/https:\/\/downloads\.example\.test\/lobsterai\/dictbind\/lobsterai-[^/\s]+-silent\.nsis\.7z/);
+    expect(result.stdout).toMatch(/https:\/\/downloads\.example\.test\/gardywork\/dictbind\/gardywork-[^/\s]+-silent\.nsis\.7z/);
     expect(result.stdout).toContain('would execute `npm run dist:win`');
     expect(result.stdout).not.toContain('next: upload');
     expect(result.stdout).not.toContain('stub-only');
@@ -143,7 +140,7 @@ describe('web installer build flags', () => {
       'npm run dist:win:web -- --keyfrom dictbind --silent --pkg-url <uploaded-url>',
     );
     expect(silent.stdout).toMatch(
-      /next: upload release[\\/]nsis-web[\\/]lobsterai-[^\s]+-x64\.nsis\.7z/,
+      /next: upload release[\\/]nsis-web[\\/]gardywork-[^\s]+-x64\.nsis\.7z/,
     );
   });
 
@@ -153,7 +150,7 @@ describe('web installer build flags', () => {
       'dictbind',
       '--silent',
       '--pkg-url',
-      'https://cdn.example.test/lobsterai.nsis.7z',
+      'https://cdn.example.test/gardywork.nsis.7z',
     ]);
 
     expect(stubOnly.status).toBe(0);
@@ -191,11 +188,11 @@ describe('web installer build flags', () => {
 
     expect(plain.status).toBe(0);
     expect(plain.stdout).toContain(
-      'artifact=GARDY-AI-Workbench-WebSetup-${arch}-${version}-dictbind.${ext}',
+      'artifact=GardyWork-WebSetup-${arch}-${version}-dictbind.${ext}',
     );
     expect(silent.status).toBe(0);
     expect(silent.stdout).toContain(
-      'artifact=GARDY-AI-Workbench-WebSetup-${arch}-${version}-dictbind-silent.${ext}',
+      'artifact=GardyWork-WebSetup-${arch}-${version}-dictbind-silent.${ext}',
     );
   });
 
@@ -203,9 +200,8 @@ describe('web installer build flags', () => {
     const probe = readWebBasePackageUrl();
 
     expect(probe.status).toBe(0);
-    const packageName = `${builderConfig.productName.toLowerCase()}-${packageJson.version}-x64.nsis.7z`;
-    expect(probe.stdout).toContain(
-      `packageUrl=https://cdn.example.test/releases/dictbind/${encodeURIComponent(packageName)}`,
+    expect(probe.stdout).toMatch(
+      /packageUrl=https:\/\/cdn\.example\.test\/releases\/dictbind\/gardywork-[^/\s]+-x64\.nsis\.7z/,
     );
   });
 });
