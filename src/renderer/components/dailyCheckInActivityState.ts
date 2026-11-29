@@ -106,16 +106,17 @@ export function canClaimDailyCheckIn(context: ActivityContextResponse): boolean 
 export function shouldShowDailyCheckInEntry(
   context: ActivityContextResponse,
 ): boolean {
-  return isActiveDailyCheckInContext(context)
-    && !context.state.claimedToday
-    && !context.state.completed;
+  // Daily check-in (积分礼) is temporarily removed; re-enable against a
+  // self-hosted activity service later.
+  void context;
+  return false;
 }
 
 export function shouldShowDailyCheckInAccountMenuEntry(
   context: ActivityContextResponse,
 ): boolean {
-  return isActiveDailyCheckInContext(context)
-    && !context.state.completed;
+  void context;
+  return false;
 }
 
 export function formatDailyCheckInCredits(value: number): string {

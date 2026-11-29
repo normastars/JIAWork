@@ -1,7 +1,6 @@
 export const MainView = {
   Cowork: 'cowork',
   Experts: 'experts',
-  Kits: 'kits',
   Skills: 'skills',
   Connectors: 'mcp',
   ScheduledTasks: 'scheduledTasks',

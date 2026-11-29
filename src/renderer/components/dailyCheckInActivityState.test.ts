@@ -57,7 +57,8 @@ describe('dailyCheckInActivityState', () => {
 
   test('allows an authenticated active user to claim', () => {
     expect(canClaimDailyCheckIn(context())).toBe(true);
-    expect(shouldShowDailyCheckInEntry(context())).toBe(true);
+    // Daily check-in entries are disabled (feature temporarily removed).
+    expect(shouldShowDailyCheckInEntry(context())).toBe(false);
   });
 
   test('hides the entry after today is claimed but keeps valid activity state', () => {
@@ -65,7 +66,7 @@ describe('dailyCheckInActivityState', () => {
 
     expect(canClaimDailyCheckIn(claimed)).toBe(false);
     expect(shouldShowDailyCheckInEntry(claimed)).toBe(false);
-    expect(shouldShowDailyCheckInAccountMenuEntry(claimed)).toBe(true);
+    expect(shouldShowDailyCheckInAccountMenuEntry(claimed)).toBe(false);
     expect(isDailyCheckInState(claimed.state)).toBe(true);
   });
 
@@ -73,7 +74,7 @@ describe('dailyCheckInActivityState', () => {
     expect(shouldShowDailyCheckInEntry({
       ...context(),
       authenticated: false,
-    })).toBe(true);
+    })).toBe(false);
     const completed = context({
       completed: true,
       claimedToday: false,

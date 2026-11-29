@@ -4469,8 +4469,9 @@ describe('OpenClawConfigSync runtime config output', () => {
     const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
     expect(config.plugins.entries).not.toHaveProperty('clawemail-email');
     expect(config.plugins.entries).not.toHaveProperty('openclaw-nim-channel');
-    expect(config.plugins.entries.email).toEqual({ enabled: true });
-    expect(config.plugins.entries['nimsuite-openclaw-nim-channel']).toEqual({ enabled: true });
+    // ClawEmail and NIM channel plugins are removed; their manifest ids are dropped too.
+    expect(config.plugins.entries.email).toBeUndefined();
+    expect(config.plugins.entries['nimsuite-openclaw-nim-channel']).toBeUndefined();
   });
 
   test('writes NIM env vars with the same indexes as enabled channel accounts', async () => {

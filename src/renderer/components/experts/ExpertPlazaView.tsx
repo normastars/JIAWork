@@ -17,11 +17,14 @@ import AgentAvatarIcon from '../agent/AgentAvatarIcon';
 import { MANAGEMENT_META_TEXT, MANAGEMENT_PAGE_TITLE_TEXT } from '../common/managementTypography';
 import Modal from '../common/Modal';
 import ComposeIcon from '../icons/ComposeIcon';
+import SidebarExpertIcon from '../icons/SidebarExpertIcon';
+import SidebarKitsIcon from '../icons/SidebarKitsIcon';
 import SidebarToggleIcon from '../icons/SidebarToggleIcon';
 import ImageExampleDialog from '../imageCreation/ImageExampleDialog';
 import ImageExampleGallery from '../imageCreation/ImageExampleGallery';
 import { useImageCreationCatalog } from '../imageCreation/useImageCreationCatalog';
 import { useScrollAffordance } from '../imageCreation/useScrollAffordance';
+import KitsManager from '../kits/KitsManager';
 import { MAC_TRAFFIC_LIGHT_INSET_CLASS } from '../window/windowZoom';
 import { expertText, filterExperts } from './catalog';
 import ExpertFeaturedScenarios from './ExpertFeaturedScenarios';
@@ -35,13 +38,16 @@ interface ExpertPlazaViewProps {
   isSidebarCollapsed?: boolean;
   onToggleSidebar?: () => void;
   onNewChat?: () => void;
+  onTryAsking?: (text: string, kitId: string) => void;
+  onUseKit?: (kitId: string) => void;
   updateBadge?: React.ReactNode;
 }
 
-const ExpertPlazaView: React.FC<ExpertPlazaViewProps> = ({ onSummon, initialRequest, isSidebarCollapsed, onToggleSidebar, onNewChat, updateBadge }) => {
+const ExpertPlazaView: React.FC<ExpertPlazaViewProps> = ({ onSummon, initialRequest, isSidebarCollapsed, onToggleSidebar, onNewChat, onTryAsking, onUseKit, updateBadge }) => {
   const { catalog: imageCatalog } = useImageCreationCatalog();
   const { requestLogin, loginPrompt } = useExpertLoginGate();
   const [imageExample, setImageExample] = useState<ImageCreationExample | null>(null);
+  const [activeTab, setActiveTab] = useState<'experts' | 'kits'>('experts');
   const openedInitialPreset = useRef<ExpertPlazaViewProps['initialRequest']>();
   const [catalog, setCatalog] = useState<ExpertCatalog | null>(null);
   const presets = useMemo(() => catalog?.experts ?? [], [catalog]);
@@ -220,15 +226,33 @@ const ExpertPlazaView: React.FC<ExpertPlazaViewProps> = ({ onSummon, initialRequ
             {updateBadge}
           </div>
         )}
-        <h1 className={`${MANAGEMENT_PAGE_TITLE_TEXT} shrink-0 font-semibold text-foreground`}>{t('expertPlaza')}</h1>
+        <div role="tablist" aria-label={t('expertPlaza')} className="non-draggable flex shrink-0 items-center gap-1">
+          <button type="button" role="tab" aria-selected={activeTab === 'experts'} onClick={() => setActiveTab('experts')}
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 ${MANAGEMENT_PAGE_TITLE_TEXT} font-semibold transition-colors ${activeTab === 'experts' ? 'bg-surface-raised text-foreground' : 'text-secondary hover:text-foreground'}`}>
+            <SidebarExpertIcon className="h-4 w-4 shrink-0" />
+            {t('experts')}
+          </button>
+          <button type="button" role="tab" aria-selected={activeTab === 'kits'} onClick={() => setActiveTab('kits')}
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 ${MANAGEMENT_PAGE_TITLE_TEXT} font-semibold transition-colors ${activeTab === 'kits' ? 'bg-surface-raised text-foreground' : 'text-secondary hover:text-foreground'}`}>
+            <SidebarKitsIcon className="h-4 w-4 shrink-0" />
+            {t('kits')}
+          </button>
+        </div>
+        {activeTab === 'experts' && (
         <div className="non-draggable relative ml-auto w-64 max-w-[45%]">
           <MagnifyingGlassIcon aria-hidden="true" className="pointer-events-none absolute left-3 top-2 h-4 w-4 text-muted" />
           <input value={query} onChange={event => setQuery(event.target.value)} aria-label={t('expertSearch')} placeholder={t('expertSearchPlaceholder')}
             className="h-8 w-full rounded-lg border border-border bg-surface pl-9 pr-8 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-primary" />
           {query && <button type="button" aria-label={t('expertClearSearch')} onClick={() => setQuery('')} className="absolute right-1.5 top-1 rounded p-1 text-secondary hover:bg-surface-raised"><XMarkIcon className="h-4 w-4" /></button>}
         </div>
+        )}
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
+        {activeTab === 'kits' ? (
+          <div className="mx-auto w-full max-w-[1120px] px-8 py-6">
+            <KitsManager onTryAsking={onTryAsking} onUseKit={onUseKit} />
+          </div>
+        ) : (
         <div className="mx-auto w-full max-w-[1200px] space-y-6 px-6 py-6 lg:px-8">
           {loading ? <p role="status" className="py-20 text-center text-sm text-secondary">{t('loading')}</p> : loadFailed ? (
             <div role="alert" className="space-y-4 py-16 text-center"><p className="text-sm text-secondary">{t('expertLoadFailed')}</p><button type="button" onClick={() => void load()} className="rounded-lg border border-border px-4 py-2 text-sm hover:bg-surface-raised">{t('retry')}</button></div>
@@ -287,6 +311,7 @@ const ExpertPlazaView: React.FC<ExpertPlazaViewProps> = ({ onSummon, initialRequ
             </section>
           </>}
         </div>
+        )}
       </div>
       {detail && <Modal onClose={closeDetail} onEscape={closeDetail} className="mx-5 flex max-h-[85vh] w-full max-w-[600px] flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-xl">
         <div role="dialog" aria-modal="true" aria-labelledby="expert-detail-title" className="relative flex min-h-0 flex-col">
