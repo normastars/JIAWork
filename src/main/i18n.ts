@@ -149,7 +149,7 @@ const translations: Record<LanguageType, Record<string, string>> = {
     coworkErrorSubagentSummaryFailed: '子任务已完成，但主 Agent 未能恢复汇总。请继续对话以重试汇总。',
     coworkSessionModelOverrideUnavailable:
       '此对话选择的模型 {model} 已不可用（服务商或模型已被移除或停用），已切换回 Agent 默认模型。',
-    coworkErrorLobsterAILoginExpired: '登录状态已过期，请重新登录后继续使用 LobsterAI 套餐模型。',
+    coworkErrorGardyWorkLoginExpired: '登录状态已过期，请重新登录后继续使用 嘉迪 AI 工作台 套餐模型。',
     coworkErrorOAuthInvalid: 'OAuth 授权已失效或权限不足，请重新授权后重试。',
     coworkErrorModelAccessDenied: '当前账号无权访问该模型，请切换模型或检查服务商账号权限。',
     coworkErrorQuotaExhausted:
@@ -591,8 +591,8 @@ const translations: Record<LanguageType, Record<string, string>> = {
     coworkErrorSubagentSummaryFailed: 'Subtasks finished, but the main agent could not resume the summary. Send a follow-up to retry.',
     coworkSessionModelOverrideUnavailable:
       "The model {model} selected for this conversation is no longer available because its provider or model was removed or disabled. Switched back to the agent's default model.",
-    coworkErrorLobsterAILoginExpired:
-      'Your login session has expired. Sign in again to continue using LobsterAI plan models.',
+    coworkErrorGardyWorkLoginExpired:
+      'Your login session has expired. Sign in again to continue using GardyWork plan models.',
     coworkErrorOAuthInvalid: 'OAuth authorization is invalid or missing required access. Re-authenticate and try again.',
     coworkErrorModelAccessDenied: 'This account is not allowed to access the selected model. Switch models or check provider account permissions.',
     coworkErrorQuotaExhausted:

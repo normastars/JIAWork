@@ -74,7 +74,7 @@ export type AgentLegacyIdentityCleanupResult =
 export const LegacyAgentName = {
   Main: 'main',
   LobsterAI: 'lobsterai',
-  GardyWorkbench: 'gardy ai workbench',
+  GardyWorkbench: 'gardywork',
   GardyAssistant: '嘉迪助手',
 } as const;
 

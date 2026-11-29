@@ -1,6 +1,6 @@
 {
   "appId": "com.gardywork.app",
-  "productName": "嘉迪 AI 工作台",
+  "productName": "GardyWork",
   "executableName": "GardyWork",
   "directories": {
     "output": "release"
