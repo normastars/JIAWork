@@ -48,6 +48,7 @@ const SETTINGS_TAB_LABEL_KEYS: Record<SettingsTab, string> = {
 };
 const MAIN_VIEW_LABEL_KEYS: Record<MainView, string> = {
   [MainView.Cowork]: 'newChat',
+  [MainView.GardyConfig]: 'gardyConfig',
   [MainView.Experts]: 'expertPlaza',
   [MainView.Skills]: 'skills',
   [MainView.Connectors]: 'connectors',

@@ -47,6 +47,7 @@ import EngineFailureOverlay from './components/cowork/EngineFailureOverlay';
 import EngineStartupOverlay from './components/cowork/EngineStartupOverlay';
 import ExpertPlazaView from './components/experts/ExpertPlazaView';
 import FeedbackDialog from './components/feedback/FeedbackDialog';
+import GardyConfigView from './components/gardyConfig/GardyConfigView';
 import LibraryView from './components/library/LibraryView';
 // TEMP: login disabled — FirstRunLoginIntroduction is not rendered (see below).
 // import FirstRunLoginIntroduction from './components/login/FirstRunLoginIntroduction';
@@ -723,6 +724,10 @@ const App: React.FC = () => {
 
   const handleShowScheduledTasks = useCallback(() => {
     setMainView(MainView.ScheduledTasks);
+  }, []);
+
+  const handleShowGardyConfig = useCallback(() => {
+    setMainView(MainView.GardyConfig);
   }, []);
 
   const handleShowMcp = useCallback(() => {
@@ -1962,6 +1967,7 @@ const App: React.FC = () => {
           activeView={mainView}
           onShowCowork={handleShowCowork}
           onShowScheduledTasks={handleShowScheduledTasks}
+          onShowGardyConfig={handleShowGardyConfig}
           onShowSkills={handleShowSkills}
           onShowExperts={handleShowExperts}
           onShowLibrary={handleShowLibrary}
@@ -2011,6 +2017,13 @@ const App: React.FC = () => {
               />
             ) : mainView === MainView.ScheduledTasks ? (
               <ScheduledTasksView
+                isSidebarCollapsed={isSidebarCollapsed}
+                onToggleSidebar={handleToggleSidebar}
+                onNewChat={handleNewChat}
+                updateBadge={collapsedHeaderUpdateBadge}
+              />
+            ) : mainView === MainView.GardyConfig ? (
+              <GardyConfigView
                 isSidebarCollapsed={isSidebarCollapsed}
                 onToggleSidebar={handleToggleSidebar}
                 onNewChat={handleNewChat}

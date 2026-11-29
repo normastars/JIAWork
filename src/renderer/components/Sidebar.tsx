@@ -50,6 +50,7 @@ interface SidebarProps {
   activeView: MainView;
   onShowCowork: () => void;
   onShowScheduledTasks: () => void;
+  onShowGardyConfig: () => void;
   onShowSkills: () => void;
   onShowExperts: () => void;
   onShowLibrary: () => void;
@@ -175,6 +176,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   activeView,
   onShowCowork,
   onShowScheduledTasks,
+  onShowGardyConfig,
   onShowSkills,
   onShowExperts,
   onShowLibrary,
@@ -654,6 +656,19 @@ const Sidebar: React.FC<SidebarProps> = ({
           >
             <SidebarAutomationIcon className={sidebarNavIconClassName} />
             {i18nService.t('scheduledTasks')}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              reportSidebarAction('open_gardy_config', { activeView, isCollapsed });
+              setIsSearchOpen(false);
+              onShowGardyConfig();
+            }}
+            className={activeView === MainView.GardyConfig ? activeSidebarNavItemClassName : sidebarNavItemClassName}
+            aria-current={activeView === MainView.GardyConfig ? 'page' : undefined}
+          >
+            <Cog6ToothIcon className={sidebarNavIconClassName} />
+            <span className="min-w-0 truncate">{i18nService.t('gardyConfig')}</span>
           </button>
           {ENABLE_EXPERT_PLAZA_UI && (
             <button

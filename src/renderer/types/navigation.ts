@@ -1,5 +1,6 @@
 export const MainView = {
   Cowork: 'cowork',
+  GardyConfig: 'gardyConfig',
   Experts: 'experts',
   Skills: 'skills',
   Connectors: 'mcp',
