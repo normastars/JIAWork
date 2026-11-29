@@ -146,7 +146,7 @@ const translations: Record<LanguageType, Record<string, string>> = {
 
     // Cowork error messages (shared with renderer via classifyErrorKey)
     coworkErrorAuthInvalid: 'API 密钥无效或已过期，请检查配置。',
-    coworkErrorSubagentSummaryFailed: '子任务已完成，但主 Agent 未能恢复汇总。请继续对话以重试汇总。',
+    coworkErrorSubagentSummaryFailed: '子任务已完成，但默认智能体未能恢复汇总。请继续对话以重试汇总。',
     coworkSessionModelOverrideUnavailable:
       '此对话选择的模型 {model} 已不可用（服务商或模型已被移除或停用），已切换回 Agent 默认模型。',
     coworkErrorGardyWorkLoginExpired: '登录状态已过期，请重新登录后继续使用 嘉迪 AI 工作台 套餐模型。',
@@ -588,7 +588,7 @@ const translations: Record<LanguageType, Record<string, string>> = {
 
     // Cowork error messages
     coworkErrorAuthInvalid: 'Invalid or expired API key. Please check your configuration.',
-    coworkErrorSubagentSummaryFailed: 'Subtasks finished, but the main agent could not resume the summary. Send a follow-up to retry.',
+    coworkErrorSubagentSummaryFailed: 'Subtasks finished, but the default agent could not resume the summary. Send a follow-up to retry.',
     coworkSessionModelOverrideUnavailable:
       "The model {model} selected for this conversation is no longer available because its provider or model was removed or disabled. Switched back to the agent's default model.",
     coworkErrorGardyWorkLoginExpired:
