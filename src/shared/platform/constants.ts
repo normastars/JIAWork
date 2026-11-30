@@ -139,6 +139,14 @@ const DEFINITIONS = [
   },
 ] as const satisfies readonly PlatformDefInput[];
 
+/** IM channels that are no longer shipped; hidden from the UI but kept for type/backward compat. */
+const REMOVED_PLATFORM_IDS: ReadonlySet<string> = new Set([
+  'nim',
+  'netease-bee',
+  'popo',
+  'email',
+]);
+
 // ═══════════════════════════════════════════════════════
 // 3. Derived Types
 // ═══════════════════════════════════════════════════════
@@ -257,7 +265,7 @@ class PlatformRegistryImpl {
 
   /** Channel options for scheduled task delivery target dropdown. */
   channelOptions(): readonly { value: ChannelName; label: string }[] {
-    return this.defs.map(d => ({ value: d.channel, label: d.label }));
+    return this.defs.filter(d => !REMOVED_PLATFORM_IDS.has(d.id)).map(d => ({ value: d.channel, label: d.label }));
   }
 }
 
