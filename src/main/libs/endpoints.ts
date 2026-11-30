@@ -36,9 +36,35 @@ export const getHtmlSharePublicBaseUrl = (): string => {
 export const getUpdateCheckUrl = (): string => '';
 export const getManualUpdateCheckUrl = (): string => '';
 export const getFallbackDownloadUrl = (): string => '';
-export const getSkillStoreUrl = (): string => '';
+
+export const getSkillStoreUrl = (): string => (
+  isTestModeEnabled()
+    ? 'https://api-overmind.youdao.com/openapi/get/luna/hardware/lobsterai/test/skill-store'
+    : 'https://api-overmind.youdao.com/openapi/get/luna/hardware/lobsterai/prod/skill-store'
+);
+
 export const getPortalTasksUrl = (): string => '';
-export const getKitStoreUrl = (): string => '';
-export const getExpertStoreUrl = (): string => '';
-export const getImageCreationExamplesUrl = (): string => '';
-export const getPptCreationExamplesUrl = (): string => '';
+
+export const getKitStoreUrl = (): string => (
+  isTestModeEnabled()
+    ? 'https://api-overmind.youdao.com/openapi/get/luna/hardware/lobsterai/test/kit-store'
+    : 'https://api-overmind.youdao.com/openapi/get/luna/hardware/lobsterai/prod/kit-store'
+);
+
+export const getExpertStoreUrl = (): string => (
+  isTestModeEnabled()
+    ? 'https://api-overmind.youdao.com/openapi/get/luna/hardware/lobsterai/test/expert-store'
+    : 'https://api-overmind.youdao.com/openapi/get/luna/hardware/lobsterai/prod/expert-store'
+);
+
+export const getImageCreationExamplesUrl = (): string => (
+  isTestModeEnabled()
+    ? 'https://api-overmind.youdao.com/openapi/get/luna/hardware/lobsterai/test/image-creation-examples'
+    : 'https://api-overmind.youdao.com/openapi/get/luna/hardware/lobsterai/prod/image-creation-examples'
+);
+
+export const getPptCreationExamplesUrl = (): string => (
+  isTestModeEnabled()
+    ? 'https://api-overmind.youdao.com/openapi/get/luna/hardware/lobsterai/test/ppt-creation-examples'
+    : 'https://api-overmind.youdao.com/openapi/get/luna/hardware/lobsterai/prod/ppt-creation-examples'
+);

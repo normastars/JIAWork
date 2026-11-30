@@ -5,9 +5,6 @@
   "ui": {
     "login": "hide",
     "sites": "hide",
-    "kits": "hide",
-    "skills": "hide",
-    "mcp": "hide",
     "settings.coworkAgentEngine": "hide",
     "settings.email": "hide",
     "settings.coworkMemory": "hide",

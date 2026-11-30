@@ -80,9 +80,7 @@ import EditIcon from './icons/EditIcon';
 import MessageCopyIcon from './icons/MessageCopyIcon';
 import PlugIcon from './icons/PlugIcon';
 import PlusCircleIcon from './icons/PlusCircleIcon';
-import SkillIcon from './icons/SkillIcon';
 import IMSettings from './im/IMSettings';
-import { NlqModelManager } from './nlq/NlqModelManager';
 import PluginsSettings, { type PluginPendingChanges, type PluginsSettingsHandle } from './plugins/PluginsSettings';
 import BrowserWebAccessSettings from './settings/BrowserWebAccessSettings';
 import GardyModelConfig from './settings/GardyModelConfig';
@@ -128,12 +126,11 @@ import {
 } from './settings/settingsTypography';
 import { useProviderTransfer } from './settings/useProviderTransfer';
 import EmailSkillConfig from './skills/EmailSkillConfig';
-import SkillsManager from './skills/SkillsManager';
 import SkinPresentationScope from './skin/SkinPresentationScope';
 import SkinSettingsSection from './skin/SkinSettingsSection';
 import ThemedSelect from './ui/ThemedSelect';
 
-type TabType = 'general' | 'appearance' | 'desktopCompanion' | 'coworkAgentEngine' | 'model' | 'dataModel' | 'skills' | 'browserWebAccess' | 'coworkMemory' | 'coworkDreaming' | 'shortcuts' | 'im' | 'email' | 'plugins' | 'experimental' | 'help' | 'about';
+type TabType = 'general' | 'appearance' | 'desktopCompanion' | 'coworkAgentEngine' | 'model' | 'browserWebAccess' | 'coworkMemory' | 'coworkDreaming' | 'shortcuts' | 'im' | 'email' | 'plugins' | 'experimental' | 'help' | 'about';
 
 const waitForNextPaint = (): Promise<void> => new Promise(resolve => {
   window.requestAnimationFrame(() => {
@@ -4413,8 +4410,6 @@ const Settings: React.FC<SettingsProps> = ({
       { key: 'desktopCompanion' as TabType, label: i18nService.t('desktopCompanionTitle'), icon: <FloatingOrbTabIcon className="h-5 w-5" /> },
       { key: 'coworkAgentEngine' as TabType, label: i18nService.t('coworkAgentEngine'), icon: <CpuChipIcon className="h-5 w-5" /> },
       { key: 'model' as TabType,          label: i18nService.t(isEnterpriseDistribution ? 'settingsApiConfig' : 'settingsCustomModel'), icon: <CubeIcon className="h-5 w-5" /> },
-      { key: 'dataModel' as TabType,      label: i18nService.t('settingsDataModel'), icon: <ArchiveBoxIcon className="h-5 w-5" /> },
-      { key: 'skills' as TabType,         label: i18nService.t('settingsSkillManagement'), icon: <SkillIcon className="h-5 w-5" /> },
       { key: 'im' as TabType,             label: i18nService.t('imBot'),          icon: <ChatBubbleLeftIcon className="h-5 w-5" /> },
       { key: 'browserWebAccess' as TabType, label: i18nService.t('browserWebAccessTab'), icon: <GlobeAltIcon className="h-5 w-5" /> },
       { key: 'email' as TabType,          label: i18nService.t('emailTab'),       icon: <EnvelopeIcon className="h-5 w-5" /> },
@@ -4427,10 +4422,7 @@ const Settings: React.FC<SettingsProps> = ({
       { key: 'about' as TabType,          label: i18nService.t('about'),          icon: <InformationCircleIcon className="h-5 w-5" /> },
     ];
     const ui = enterpriseConfig?.ui;
-    return allTabs.filter(tab => (
-      (isEnterpriseDistribution || (tab.key !== 'skills' && tab.key !== 'dataModel'))
-      && ui?.[`settings.${tab.key}`] !== 'hide'
-    ));
+    return allTabs.filter(tab => ui?.[`settings.${tab.key}`] !== 'hide');
   })();
 
   useEffect(() => {
@@ -5982,11 +5974,6 @@ const Settings: React.FC<SettingsProps> = ({
             </div>
           )}
 
-          {activeTab === 'skills' || activeTab === 'dataModel' ? (
-            <div className="flex-1 overflow-y-auto px-6 py-4" style={{ scrollbarGutter: 'stable' }}>
-              {activeTab === 'skills' ? <SkillsManager /> : <NlqModelManager />}
-            </div>
-          ) : (
           <form onSubmit={handleSubmit} className="flex flex-col flex-1 overflow-hidden">
             {/* Tab content */}
             <div
@@ -6023,7 +6010,6 @@ const Settings: React.FC<SettingsProps> = ({
               </div>
             </div>
           </form>
-          )}
 
         </div>
 
