@@ -6,7 +6,7 @@ import {
   AgentSource,
 } from '@shared/agent';
 import { usesInheritedAgentModel } from '@shared/agent/modelSelection';
-import { type ExpertCatalog, ExpertCatalogSchemaVersion, ExpertUiEvent, ExpertUpgradeStatus } from '@shared/agent/presets';
+import { type ExpertCatalog, ExpertUiEvent, ExpertUpgradeStatus } from '@shared/agent/presets';
 
 import { store } from '../store';
 import {
@@ -62,15 +62,12 @@ class AgentService {
   }
 
   async loadExpertCatalog(): Promise<ExpertCatalog> {
-    // Expert catalog is offline: the legacy backend store is removed.
-    const catalog: ExpertCatalog = {
-      schemaVersion: ExpertCatalogSchemaVersion,
-      version: '0.0.0-offline',
-      categories: [],
-      scenarios: [],
-      experts: [],
-    };
-    store.dispatch(setExpertRevisions({}));
+    const catalog = await window.electron.agents.expertCatalog();
+    const revisions: Record<string, number> = {};
+    for (const expert of catalog.experts) {
+      if (expert.revision !== undefined) revisions[expert.id] = expert.revision;
+    }
+    store.dispatch(setExpertRevisions(revisions));
     return catalog;
   }
 
