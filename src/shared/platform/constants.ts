@@ -140,7 +140,7 @@ const DEFINITIONS = [
 ] as const satisfies readonly PlatformDefInput[];
 
 /** IM channels that are no longer shipped; hidden from the UI but kept for type/backward compat. */
-const REMOVED_PLATFORM_IDS: ReadonlySet<string> = new Set([
+export const REMOVED_PLATFORM_IDS: ReadonlySet<string> = new Set([
   'nim',
   'netease-bee',
   'popo',
